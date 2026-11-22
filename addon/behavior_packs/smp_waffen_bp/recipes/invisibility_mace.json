@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "smpw:invisibility_mace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:mace"
+      },
+      {
+        "item": "minecraft:fermented_spider_eye"
+      },
+      {
+        "item": "minecraft:golden_carrot"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:mace"
+      }
+    ],
+    "result": {
+      "item": "smpw:invisibility_mace"
+    }
+  }
+}

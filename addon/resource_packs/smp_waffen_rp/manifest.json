@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "SMP Waffen RP",
+    "description": "Texturen und Namen für SMP Waffen",
+    "uuid": "1447394e-8f07-4877-81c4-321a92468cde",
+    "version": [
+      0,
+      6,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4dc0adc0-1a82-4f44-80c3-370aeca32356",
+      "version": [
+        0,
+        6,
+        1
+      ]
+    }
+  ]
+}

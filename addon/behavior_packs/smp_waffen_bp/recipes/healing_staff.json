@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "smpw:healing_staff"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "MGM",
+      " B "
+    ],
+    "key": {
+      "M": {
+        "item": "minecraft:glistering_melon_slice"
+      },
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "B": {
+        "item": "minecraft:blaze_rod"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:glistering_melon_slice"
+      }
+    ],
+    "result": {
+      "item": "smpw:healing_staff",
+      "count": 1
+    }
+  }
+}

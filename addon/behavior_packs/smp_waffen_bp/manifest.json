@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "SMP Waffen BP",
+    "description": "Smaragd-Ausrüstung, Element-Streitkolben, Gottstreitkolben, Geist-Blöcke",
+    "uuid": "8dd0b0e4-31f6-4719-9256-81da7b83bf7c",
+    "version": [
+      0,
+      6,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "54e37614-cb73-449b-8e2e-8e7597e26120",
+      "version": [
+        0,
+        6,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "10b90e18-facd-416f-8635-93fc51486c94",
+      "version": [
+        0,
+        6,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1447394e-8f07-4877-81c4-321a92468cde",
+      "version": [
+        0,
+        6,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": [
+        2,
+        11,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "smpw:god_mace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PIF",
+      "WNU",
+      "ALB"
+    ],
+    "key": {
+      "P": {
+        "item": "smpw:poison_mace"
+      },
+      "I": {
+        "item": "smpw:ice_mace"
+      },
+      "F": {
+        "item": "smpw:fire_mace"
+      },
+      "U": {
+        "item": "smpw:invisibility_mace"
+      },
+      "B": {
+        "item": "smpw:wind_mace"
+      },
+      "L": {
+        "item": "smpw:flight_mace"
+      },
+      "A": {
+        "item": "smpw:arrow_mace"
+      },
+      "W": {
+        "item": "smpw:water_mace"
+      },
+      "N": {
+        "item": "minecraft:nether_star"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:nether_star"
+      },
+      {
+        "item": "smpw:poison_mace"
+      },
+      {
+        "item": "smpw:ice_mace"
+      },
+      {
+        "item": "smpw:fire_mace"
+      },
+      {
+        "item": "smpw:invisibility_mace"
+      },
+      {
+        "item": "smpw:wind_mace"
+      },
+      {
+        "item": "smpw:flight_mace"
+      },
+      {
+        "item": "smpw:arrow_mace"
+      },
+      {
+        "item": "smpw:water_mace"
+      }
+    ],
+    "result": {
+      "item": "smpw:god_mace",
+      "count": 1
+    }
+  }
+}

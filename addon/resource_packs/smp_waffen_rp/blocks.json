@@ -1,0 +1,25 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "smpw:ghost_stone": {
+    "sound": "stone"
+  },
+  "smpw:ghost_cobblestone": {
+    "sound": "stone"
+  },
+  "smpw:ghost_dirt": {
+    "sound": "gravel"
+  },
+  "smpw:ghost_oak_planks": {
+    "sound": "wood"
+  },
+  "smpw:ghost_deepslate": {
+    "sound": "deepslate"
+  },
+  "smpw:ghost_stone_bricks": {
+    "sound": "stone"
+  }
+}

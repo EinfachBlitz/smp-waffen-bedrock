@@ -1,0 +1,54 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "smpw:poison_mace",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "smpw_poison_mace",
+      "minecraft:display_name": {
+        "value": "item.smpw:poison_mace.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:durability": {
+        "max_durability": 500
+      },
+      "minecraft:damage": {
+        "value": 5
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:breeze_rod"
+            ],
+            "repair_amount": 125
+          },
+          {
+            "items": [
+              "smpw:poison_mace"
+            ],
+            "repair_amount": "context.other->q.remaining_durability + 0.05 * context.other->q.max_durability"
+          }
+        ]
+      },
+      "minecraft:cooldown": {
+        "category": "smpw:poison",
+        "duration": 15,
+        "type": "use"
+      },
+      "smpw:element_mace": {
+        "element": "poison"
+      }
+    }
+  }
+}

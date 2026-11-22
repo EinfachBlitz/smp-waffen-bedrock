@@ -1,0 +1,42 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "smpw:ghost_deepslate",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.smpw:ghost_deepslate.name",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:tags": [
+        "minecraft:is_pickaxe_item_destructible"
+      ],
+      "minecraft:collision_box": false,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#4d4d50",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "smpw_ghost_deepslate",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "smpw_ghost_deepslate_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "smpw_ghost_deepslate_top",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

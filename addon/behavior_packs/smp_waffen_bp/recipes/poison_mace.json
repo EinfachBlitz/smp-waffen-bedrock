@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "smpw:poison_mace"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:mace"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "item": "minecraft:spider_eye"
+      },
+      {
+        "item": "minecraft:poisonous_potato"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:mace"
+      }
+    ],
+    "result": {
+      "item": "smpw:poison_mace"
+    }
+  }
+}

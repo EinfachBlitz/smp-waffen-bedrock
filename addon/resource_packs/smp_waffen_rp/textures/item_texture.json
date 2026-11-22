@@ -1,0 +1,66 @@
+{
+  "resource_pack_name": "smp_waffen_rp",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "smpw_emerald_sword": {
+      "textures": "textures/items/emerald_sword"
+    },
+    "smpw_emerald_pickaxe": {
+      "textures": "textures/items/emerald_pickaxe"
+    },
+    "smpw_emerald_axe": {
+      "textures": "textures/items/emerald_axe"
+    },
+    "smpw_emerald_shovel": {
+      "textures": "textures/items/emerald_shovel"
+    },
+    "smpw_emerald_hoe": {
+      "textures": "textures/items/emerald_hoe"
+    },
+    "smpw_emerald_helmet": {
+      "textures": "textures/items/emerald_helmet"
+    },
+    "smpw_emerald_chestplate": {
+      "textures": "textures/items/emerald_chestplate"
+    },
+    "smpw_emerald_leggings": {
+      "textures": "textures/items/emerald_leggings"
+    },
+    "smpw_emerald_boots": {
+      "textures": "textures/items/emerald_boots"
+    },
+    "smpw_poison_mace": {
+      "textures": "textures/items/poison_mace"
+    },
+    "smpw_ice_mace": {
+      "textures": "textures/items/ice_mace"
+    },
+    "smpw_fire_mace": {
+      "textures": "textures/items/fire_mace"
+    },
+    "smpw_invisibility_mace": {
+      "textures": "textures/items/invisibility_mace"
+    },
+    "smpw_wind_mace": {
+      "textures": "textures/items/wind_mace"
+    },
+    "smpw_flight_mace": {
+      "textures": "textures/items/flight_mace"
+    },
+    "smpw_arrow_mace": {
+      "textures": "textures/items/arrow_mace"
+    },
+    "smpw_water_mace": {
+      "textures": "textures/items/water_mace"
+    },
+    "smpw_god_mace": {
+      "textures": "textures/items/god_mace"
+    },
+    "smpw_healing_staff": {
+      "textures": "textures/items/healing_staff"
+    },
+    "smpw_grappling_hook": {
+      "textures": "textures/items/grappling_hook"
+    }
+  }
+}
