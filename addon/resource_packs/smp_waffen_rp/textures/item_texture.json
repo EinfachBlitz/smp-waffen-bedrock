@@ -61,6 +61,432 @@
     },
     "smpw_grappling_hook": {
       "textures": "textures/items/grappling_hook"
+    },
+    "smpw_dragon_sword": {
+      "textures": "textures/items/dragon_sword"
+    },
+    "smpw_dragon_pickaxe": {
+      "textures": "textures/items/dragon_pickaxe"
+    },
+    "smpw_dragon_axe": {
+      "textures": "textures/items/dragon_axe"
+    },
+    "smpw_dragon_helmet": {
+      "textures": "textures/items/dragon_helmet"
+    },
+    "smpw_dragon_chestplate": {
+      "textures": "textures/items/dragon_chestplate"
+    },
+    "smpw_dragon_leggings": {
+      "textures": "textures/items/dragon_leggings"
+    },
+    "smpw_dragon_boots": {
+      "textures": "textures/items/dragon_boots"
+    },
+    "smpw_dragon_scale": {
+      "textures": "textures/items/dragon_scale"
+    },
+    "smpw_slime_helmet": {
+      "textures": "textures/items/slime_helmet"
+    },
+    "smpw_slime_chestplate": {
+      "textures": "textures/items/slime_chestplate"
+    },
+    "smpw_slime_leggings": {
+      "textures": "textures/items/slime_leggings"
+    },
+    "smpw_slime_boots": {
+      "textures": "textures/items/slime_boots"
+    },
+    "smpw_axolotl_helmet": {
+      "textures": "textures/items/axolotl_helmet"
+    },
+    "smpw_axolotl_chestplate": {
+      "textures": "textures/items/axolotl_chestplate"
+    },
+    "smpw_axolotl_leggings": {
+      "textures": "textures/items/axolotl_leggings"
+    },
+    "smpw_axolotl_boots": {
+      "textures": "textures/items/axolotl_boots"
+    },
+    "smpw_crown": {
+      "textures": "textures/items/crown"
+    },
+    "smpw_f_stuhl_holz": {
+      "textures": "textures/items/f_stuhl_holz"
+    },
+    "smpw_f_stuhl_weiss": {
+      "textures": "textures/items/f_stuhl_weiss"
+    },
+    "smpw_f_stuhl_schwarz": {
+      "textures": "textures/items/f_stuhl_schwarz"
+    },
+    "smpw_f_hocker": {
+      "textures": "textures/items/f_hocker"
+    },
+    "smpw_f_barhocker": {
+      "textures": "textures/items/f_barhocker"
+    },
+    "smpw_f_sessel_grau": {
+      "textures": "textures/items/f_sessel_grau"
+    },
+    "smpw_f_ohrensessel": {
+      "textures": "textures/items/f_ohrensessel"
+    },
+    "smpw_f_sofa2_blau": {
+      "textures": "textures/items/f_sofa2_blau"
+    },
+    "smpw_f_sofa3_grau": {
+      "textures": "textures/items/f_sofa3_grau"
+    },
+    "smpw_f_sofa3_beige": {
+      "textures": "textures/items/f_sofa3_beige"
+    },
+    "smpw_f_schaukelstuhl": {
+      "textures": "textures/items/f_schaukelstuhl"
+    },
+    "smpw_f_buerostuhl": {
+      "textures": "textures/items/f_buerostuhl"
+    },
+    "smpw_f_sitzsack": {
+      "textures": "textures/items/f_sitzsack"
+    },
+    "smpw_f_bank_holz": {
+      "textures": "textures/items/f_bank_holz"
+    },
+    "smpw_f_gartenstuhl": {
+      "textures": "textures/items/f_gartenstuhl"
+    },
+    "smpw_f_kinderstuhl": {
+      "textures": "textures/items/f_kinderstuhl"
+    },
+    "smpw_f_kleiderschrank_weiss": {
+      "textures": "textures/items/f_kleiderschrank_weiss"
+    },
+    "smpw_f_kleiderschrank_holz": {
+      "textures": "textures/items/f_kleiderschrank_holz"
+    },
+    "smpw_f_kommode_weiss": {
+      "textures": "textures/items/f_kommode_weiss"
+    },
+    "smpw_f_kommode_holz": {
+      "textures": "textures/items/f_kommode_holz"
+    },
+    "smpw_f_wuerfelregal": {
+      "textures": "textures/items/f_wuerfelregal"
+    },
+    "smpw_f_buecherregal": {
+      "textures": "textures/items/f_buecherregal"
+    },
+    "smpw_f_nachttisch": {
+      "textures": "textures/items/f_nachttisch"
+    },
+    "smpw_f_kuechenschrank": {
+      "textures": "textures/items/f_kuechenschrank"
+    },
+    "smpw_f_kuehlschrank": {
+      "textures": "textures/items/f_kuehlschrank"
+    },
+    "smpw_f_spielzeugkiste": {
+      "textures": "textures/items/f_spielzeugkiste"
+    },
+    "smpw_f_tv_bank": {
+      "textures": "textures/items/f_tv_bank"
+    },
+    "smpw_f_schuhschrank": {
+      "textures": "textures/items/f_schuhschrank"
+    },
+    "smpw_f_vitrine": {
+      "textures": "textures/items/f_vitrine"
+    },
+    "smpw_f_rollcontainer": {
+      "textures": "textures/items/f_rollcontainer"
+    },
+    "smpw_f_stehlampe": {
+      "textures": "textures/items/f_stehlampe"
+    },
+    "smpw_f_tischlampe": {
+      "textures": "textures/items/f_tischlampe"
+    },
+    "smpw_f_bogenlampe": {
+      "textures": "textures/items/f_bogenlampe"
+    },
+    "smpw_f_papierlampe": {
+      "textures": "textures/items/f_papierlampe"
+    },
+    "smpw_f_schreibtischlampe": {
+      "textures": "textures/items/f_schreibtischlampe"
+    },
+    "smpw_f_laterne": {
+      "textures": "textures/items/f_laterne"
+    },
+    "smpw_f_pilzlampe": {
+      "textures": "textures/items/f_pilzlampe"
+    },
+    "smpw_f_lavalampe": {
+      "textures": "textures/items/f_lavalampe"
+    },
+    "smpw_f_bett_weiss": {
+      "textures": "textures/items/f_bett_weiss"
+    },
+    "smpw_f_bett_doppel": {
+      "textures": "textures/items/f_bett_doppel"
+    },
+    "smpw_f_bett_kinder": {
+      "textures": "textures/items/f_bett_kinder"
+    },
+    "smpw_f_bett_blau": {
+      "textures": "textures/items/f_bett_blau"
+    },
+    "smpw_f_etagenbett": {
+      "textures": "textures/items/f_etagenbett"
+    },
+    "smpw_f_esstisch": {
+      "textures": "textures/items/f_esstisch"
+    },
+    "smpw_f_couchtisch": {
+      "textures": "textures/items/f_couchtisch"
+    },
+    "smpw_f_schreibtisch": {
+      "textures": "textures/items/f_schreibtisch"
+    },
+    "smpw_f_pflanze_klein": {
+      "textures": "textures/items/f_pflanze_klein"
+    },
+    "smpw_f_pflanze_gross": {
+      "textures": "textures/items/f_pflanze_gross"
+    },
+    "smpw_f_fernseher": {
+      "textures": "textures/items/f_fernseher"
+    },
+    "smpw_f_teppich": {
+      "textures": "textures/items/f_teppich"
+    },
+    "smpw_car_kleinwagen_rot": {
+      "textures": "textures/items/car_kleinwagen_rot"
+    },
+    "smpw_car_kleinwagen_gelb": {
+      "textures": "textures/items/car_kleinwagen_gelb"
+    },
+    "smpw_car_kleinwagen_tuerkis": {
+      "textures": "textures/items/car_kleinwagen_tuerkis"
+    },
+    "smpw_car_kleinwagen_pink": {
+      "textures": "textures/items/car_kleinwagen_pink"
+    },
+    "smpw_car_kleinwagen_weiss": {
+      "textures": "textures/items/car_kleinwagen_weiss"
+    },
+    "smpw_car_kompakt_blau": {
+      "textures": "textures/items/car_kompakt_blau"
+    },
+    "smpw_car_kompakt_silber": {
+      "textures": "textures/items/car_kompakt_silber"
+    },
+    "smpw_car_kompakt_rot": {
+      "textures": "textures/items/car_kompakt_rot"
+    },
+    "smpw_car_kompakt_schwarz": {
+      "textures": "textures/items/car_kompakt_schwarz"
+    },
+    "smpw_car_kompakt_orange": {
+      "textures": "textures/items/car_kompakt_orange"
+    },
+    "smpw_car_limousine_schwarz": {
+      "textures": "textures/items/car_limousine_schwarz"
+    },
+    "smpw_car_limousine_silber": {
+      "textures": "textures/items/car_limousine_silber"
+    },
+    "smpw_car_limousine_dunkelblau": {
+      "textures": "textures/items/car_limousine_dunkelblau"
+    },
+    "smpw_car_limousine_weiss": {
+      "textures": "textures/items/car_limousine_weiss"
+    },
+    "smpw_car_limousine_rot": {
+      "textures": "textures/items/car_limousine_rot"
+    },
+    "smpw_car_kombi_silber": {
+      "textures": "textures/items/car_kombi_silber"
+    },
+    "smpw_car_kombi_blau": {
+      "textures": "textures/items/car_kombi_blau"
+    },
+    "smpw_car_kombi_gruen": {
+      "textures": "textures/items/car_kombi_gruen"
+    },
+    "smpw_car_kombi_weiss": {
+      "textures": "textures/items/car_kombi_weiss"
+    },
+    "smpw_car_kombi_schwarz": {
+      "textures": "textures/items/car_kombi_schwarz"
+    },
+    "smpw_car_suv_schwarz": {
+      "textures": "textures/items/car_suv_schwarz"
+    },
+    "smpw_car_suv_weiss": {
+      "textures": "textures/items/car_suv_weiss"
+    },
+    "smpw_car_suv_dunkelblau": {
+      "textures": "textures/items/car_suv_dunkelblau"
+    },
+    "smpw_car_suv_rot": {
+      "textures": "textures/items/car_suv_rot"
+    },
+    "smpw_car_suv_silber": {
+      "textures": "textures/items/car_suv_silber"
+    },
+    "smpw_car_sportwagen_rot": {
+      "textures": "textures/items/car_sportwagen_rot"
+    },
+    "smpw_car_sportwagen_gelb": {
+      "textures": "textures/items/car_sportwagen_gelb"
+    },
+    "smpw_car_sportwagen_orange": {
+      "textures": "textures/items/car_sportwagen_orange"
+    },
+    "smpw_car_sportwagen_schwarz": {
+      "textures": "textures/items/car_sportwagen_schwarz"
+    },
+    "smpw_car_sportwagen_lila": {
+      "textures": "textures/items/car_sportwagen_lila"
+    },
+    "smpw_car_cabrio_rot": {
+      "textures": "textures/items/car_cabrio_rot"
+    },
+    "smpw_car_cabrio_weiss": {
+      "textures": "textures/items/car_cabrio_weiss"
+    },
+    "smpw_car_cabrio_tuerkis": {
+      "textures": "textures/items/car_cabrio_tuerkis"
+    },
+    "smpw_car_cabrio_pink": {
+      "textures": "textures/items/car_cabrio_pink"
+    },
+    "smpw_car_cabrio_silber": {
+      "textures": "textures/items/car_cabrio_silber"
+    },
+    "smpw_car_pickup_blau": {
+      "textures": "textures/items/car_pickup_blau"
+    },
+    "smpw_car_pickup_rot": {
+      "textures": "textures/items/car_pickup_rot"
+    },
+    "smpw_car_pickup_schwarz": {
+      "textures": "textures/items/car_pickup_schwarz"
+    },
+    "smpw_car_pickup_orange": {
+      "textures": "textures/items/car_pickup_orange"
+    },
+    "smpw_car_pickup_gruen": {
+      "textures": "textures/items/car_pickup_gruen"
+    },
+    "smpw_car_transporter_weiss": {
+      "textures": "textures/items/car_transporter_weiss"
+    },
+    "smpw_car_transporter_silber": {
+      "textures": "textures/items/car_transporter_silber"
+    },
+    "smpw_car_transporter_blau": {
+      "textures": "textures/items/car_transporter_blau"
+    },
+    "smpw_car_transporter_gelb": {
+      "textures": "textures/items/car_transporter_gelb"
+    },
+    "smpw_car_transporter_rot": {
+      "textures": "textures/items/car_transporter_rot"
+    },
+    "smpw_car_minibus_gelb": {
+      "textures": "textures/items/car_minibus_gelb"
+    },
+    "smpw_car_minibus_weiss": {
+      "textures": "textures/items/car_minibus_weiss"
+    },
+    "smpw_car_minibus_blau": {
+      "textures": "textures/items/car_minibus_blau"
+    },
+    "smpw_car_minibus_orange": {
+      "textures": "textures/items/car_minibus_orange"
+    },
+    "smpw_car_minibus_tuerkis": {
+      "textures": "textures/items/car_minibus_tuerkis"
+    },
+    "smpw_car_gelaendewagen_gruen": {
+      "textures": "textures/items/car_gelaendewagen_gruen"
+    },
+    "smpw_car_gelaendewagen_schwarz": {
+      "textures": "textures/items/car_gelaendewagen_schwarz"
+    },
+    "smpw_car_gelaendewagen_silber": {
+      "textures": "textures/items/car_gelaendewagen_silber"
+    },
+    "smpw_car_gelaendewagen_orange": {
+      "textures": "textures/items/car_gelaendewagen_orange"
+    },
+    "smpw_car_gelaendewagen_weiss": {
+      "textures": "textures/items/car_gelaendewagen_weiss"
+    },
+    "smpw_car_oldtimer_schwarz": {
+      "textures": "textures/items/car_oldtimer_schwarz"
+    },
+    "smpw_car_oldtimer_dunkelblau": {
+      "textures": "textures/items/car_oldtimer_dunkelblau"
+    },
+    "smpw_car_oldtimer_rot": {
+      "textures": "textures/items/car_oldtimer_rot"
+    },
+    "smpw_car_oldtimer_gruen": {
+      "textures": "textures/items/car_oldtimer_gruen"
+    },
+    "smpw_car_oldtimer_weiss": {
+      "textures": "textures/items/car_oldtimer_weiss"
+    },
+    "smpw_car_polizei": {
+      "textures": "textures/items/car_polizei"
+    },
+    "smpw_car_feuerwehr": {
+      "textures": "textures/items/car_feuerwehr"
+    },
+    "smpw_car_krankenwagen": {
+      "textures": "textures/items/car_krankenwagen"
+    },
+    "smpw_car_taxi": {
+      "textures": "textures/items/car_taxi"
+    },
+    "smpw_car_eiswagen": {
+      "textures": "textures/items/car_eiswagen"
+    },
+    "smpw_car_rennwagen": {
+      "textures": "textures/items/car_rennwagen"
+    },
+    "smpw_car_kart": {
+      "textures": "textures/items/car_kart"
+    },
+    "smpw_plushie_platinumdot": {
+      "textures": "textures/items/plushie_platinumdot"
+    },
+    "smpw_plushie_gamingguides": {
+      "textures": "textures/items/plushie_gamingguides"
+    },
+    "smpw_plushie_ukri": {
+      "textures": "textures/items/plushie_ukri"
+    },
+    "smpw_plushie_einfachemmy": {
+      "textures": "textures/items/plushie_einfachemmy"
+    },
+    "smpw_plushie_einfachgustaf": {
+      "textures": "textures/items/plushie_einfachgustaf"
+    },
+    "smpw_plushie_minifire": {
+      "textures": "textures/items/plushie_minifire"
+    },
+    "smpw_plushie_miniblitz": {
+      "textures": "textures/items/plushie_miniblitz"
+    },
+    "smpw_laser_remote": {
+      "textures": "textures/items/laser_remote"
     }
   }
 }

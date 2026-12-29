@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:plushie_gamingguides",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plushies/plushie_gamingguides"
+      },
+      "geometry": {
+        "default": "geometry.smpw.plushie_gamingguides"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

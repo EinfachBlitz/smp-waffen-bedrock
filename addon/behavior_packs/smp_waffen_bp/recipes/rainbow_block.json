@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "smpw:rainbow_block"
+    },
+    "tags": [
+      "furnace"
+    ],
+    "input": "smpw:moon_log",
+    "output": "smpw:rainbow_block"
+  }
+}

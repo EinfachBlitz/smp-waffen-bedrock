@@ -1,6 +1,6 @@
 // SMP Waffen – die acht Elemente: Treffer-Effekt und Rechtsklick-Fähigkeit.
 // Wird von den Element-Streitkolben (smpw:element_mace) und vom Gottstreitkolben genutzt.
-// Regeln (IDEE.md): Fähigkeiten treffen nie den Anwender (außer Boost/Flug/Unsichtbarkeit), zerstören/zünden keine Blöcke;
+// Regeln (FUNKTIONEN.md): Fähigkeiten treffen nie den Anwender (außer Boost/Flug/Unsichtbarkeit), zerstören/zünden keine Blöcke;
 // einzige Blockänderung: Eis macht Wasser zu Frosteis (schmilzt von selbst).
 
 import { BlockPermutation, EntityDamageCause, system } from "@minecraft/server";

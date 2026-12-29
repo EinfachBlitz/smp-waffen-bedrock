@@ -1,0 +1,2686 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "smpw:ship_carrier",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "smpw_ship_carrier",
+          "inanimate"
+        ]
+      },
+      "minecraft:health": {
+        "value": 1000,
+        "max": 1000
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:persistent": {},
+      "minecraft:collision_box": {
+        "width": 0.9,
+        "height": 0.9
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:can_fly": {},
+      "minecraft:movement": {
+        "value": 0.25,
+        "max": 0.85
+      },
+      "minecraft:flying_speed": {
+        "value": 0.25
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:input_air_controlled": {
+        "strafe_speed_modifier": 0.6,
+        "backwards_movement_modifier": 0.5
+      },
+      "minecraft:body_rotation_always_follows_head": {},
+      "minecraft:rideable": {
+        "seat_count": 302,
+        "controlling_seat": 0,
+        "family_types": [
+          "player",
+          "smpw_ship_part"
+        ],
+        "pull_in_entities": false,
+        "seats": [
+          {
+            "position": [
+              0,
+              0.2,
+              0
+            ]
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          },
+          {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "lock_rider_rotation": 0
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "smpw:flying": {
+        "minecraft:physics": {
+          "has_gravity": false,
+          "has_collision": true
+        }
+      },
+      "smpw:speed_0": {
+        "minecraft:movement": {
+          "value": 0.25,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.25
+        }
+      },
+      "smpw:speed_1": {
+        "minecraft:movement": {
+          "value": 0.35,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.35
+        }
+      },
+      "smpw:speed_2": {
+        "minecraft:movement": {
+          "value": 0.45,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.45
+        }
+      },
+      "smpw:speed_3": {
+        "minecraft:movement": {
+          "value": 0.55,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.55
+        }
+      },
+      "smpw:speed_4": {
+        "minecraft:movement": {
+          "value": 0.65,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.65
+        }
+      },
+      "smpw:speed_5": {
+        "minecraft:movement": {
+          "value": 0.75,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.75
+        }
+      },
+      "smpw:speed_6": {
+        "minecraft:movement": {
+          "value": 0.85,
+          "max": 0.85
+        },
+        "minecraft:flying_speed": {
+          "value": 0.85
+        }
+      }
+    },
+    "events": {
+      "smpw:fly": {
+        "add": {
+          "component_groups": [
+            "smpw:flying"
+          ]
+        }
+      },
+      "smpw:speed_0": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_1",
+            "smpw:speed_2",
+            "smpw:speed_3",
+            "smpw:speed_4",
+            "smpw:speed_5",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_0"
+          ]
+        }
+      },
+      "smpw:speed_1": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_2",
+            "smpw:speed_3",
+            "smpw:speed_4",
+            "smpw:speed_5",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_1"
+          ]
+        }
+      },
+      "smpw:speed_2": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_1",
+            "smpw:speed_3",
+            "smpw:speed_4",
+            "smpw:speed_5",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_2"
+          ]
+        }
+      },
+      "smpw:speed_3": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_1",
+            "smpw:speed_2",
+            "smpw:speed_4",
+            "smpw:speed_5",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_3"
+          ]
+        }
+      },
+      "smpw:speed_4": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_1",
+            "smpw:speed_2",
+            "smpw:speed_3",
+            "smpw:speed_5",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_4"
+          ]
+        }
+      },
+      "smpw:speed_5": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_1",
+            "smpw:speed_2",
+            "smpw:speed_3",
+            "smpw:speed_4",
+            "smpw:speed_6"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_5"
+          ]
+        }
+      },
+      "smpw:speed_6": {
+        "remove": {
+          "component_groups": [
+            "smpw:speed_0",
+            "smpw:speed_1",
+            "smpw:speed_2",
+            "smpw:speed_3",
+            "smpw:speed_4",
+            "smpw:speed_5"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "smpw:speed_6"
+          ]
+        }
+      }
+    }
+  }
+}

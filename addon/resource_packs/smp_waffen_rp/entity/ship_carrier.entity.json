@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:ship_carrier",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/smpw_palette"
+      },
+      "geometry": {
+        "default": "geometry.smpw.ship_carrier"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

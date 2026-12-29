@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "smpw:f_pflanze_gross",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "smpw_f_pflanze_gross",
+      "minecraft:display_name": {
+        "value": "item.smpw:f_pflanze_gross.name"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:entity_placer": {
+        "entity": "smpw:f_pflanze_gross"
+      }
+    }
+  }
+}

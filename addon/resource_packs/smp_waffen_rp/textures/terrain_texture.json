@@ -24,6 +24,75 @@
     },
     "smpw_ghost_stone_bricks": {
       "textures": "textures/blocks/stonebrick"
+    },
+    "smpw_dragon_ore": {
+      "textures": "textures/blocks/dragon_ore"
+    },
+    "smpw_mineblox_portal": {
+      "textures": "textures/blocks/mineblox_portal"
+    },
+    "smpw_hull_plate": {
+      "textures": "textures/blocks/hull_plate"
+    },
+    "smpw_control_core": {
+      "textures": "textures/blocks/control_core"
+    },
+    "smpw_energy_cell": {
+      "textures": "textures/blocks/energy_cell"
+    },
+    "smpw_solar_panel": {
+      "textures": "textures/blocks/solar_panel"
+    },
+    "smpw_thruster": {
+      "textures": "textures/blocks/thruster"
+    },
+    "smpw_ship_lamp_on": {
+      "textures": "textures/blocks/ship_lamp_on"
+    },
+    "smpw_ship_lamp": {
+      "textures": "textures/blocks/ship_lamp"
+    },
+    "smpw_ship_computer": {
+      "textures": "textures/blocks/ship_computer"
+    },
+    "smpw_moon_stone": {
+      "textures": "textures/blocks/moon_stone"
+    },
+    "smpw_moon_log_top": {
+      "textures": "textures/blocks/moon_log_top"
+    },
+    "smpw_moon_log": {
+      "textures": "textures/blocks/moon_log"
+    },
+    "smpw_moon_planks": {
+      "textures": "textures/blocks/moon_planks"
+    },
+    "smpw_moon_leaves": {
+      "textures": "textures/blocks/moon_leaves"
+    },
+    "smpw_rainbow_block": {
+      "textures": "textures/blocks/rainbow_block"
+    },
+    "smpw_moon_water": {
+      "textures": "textures/blocks/moon_water"
+    },
+    "smpw_laser": {
+      "textures": "textures/blocks/laser"
+    },
+    "smpw_shield_top": {
+      "textures": "textures/blocks/shield_top"
+    },
+    "smpw_shield_side": {
+      "textures": "textures/blocks/shield_side"
+    },
+    "smpw_ship_camera_front": {
+      "textures": "textures/blocks/ship_camera_front"
+    },
+    "smpw_ship_screen": {
+      "textures": "textures/blocks/ship_screen"
+    },
+    "smpw_pilot_seat": {
+      "textures": "textures/blocks/pilot_seat"
     }
   }
 }

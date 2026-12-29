@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "smpw:plushie_miniblitz",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "smpw_plushie_miniblitz",
+      "minecraft:display_name": {
+        "value": "item.smpw:plushie_miniblitz.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 0
+      },
+      "minecraft:rarity": "epic",
+      "smpw:plushie": {}
+    }
+  }
+}

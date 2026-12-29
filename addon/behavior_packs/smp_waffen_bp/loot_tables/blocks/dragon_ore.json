@@ -1,0 +1,23 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "match_tool",
+          "item_tags_any": [
+            "minecraft:diamond_tier",
+            "minecraft:netherite_tier"
+          ]
+        }
+      ],
+      "entries": [
+        {
+          "type": "item",
+          "name": "smpw:dragon_scale",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

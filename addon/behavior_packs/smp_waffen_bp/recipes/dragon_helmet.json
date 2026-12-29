@@ -1,0 +1,30 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "smpw:dragon_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "smpw:emerald_helmet"
+      },
+      {
+        "item": "minecraft:dragon_breath"
+      },
+      {
+        "item": "smpw:dragon_scale"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:dragon_breath"
+      }
+    ],
+    "result": {
+      "item": "smpw:dragon_helmet"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "smpw:solar_panel",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.smpw:solar_panel.name",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:tags": [
+        "minecraft:is_pickaxe_item_destructible"
+      ],
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#8a93a3",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "smpw_hull_plate",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "smpw_solar_panel",
+          "render_method": "opaque"
+        }
+      }
+    }
+  }
+}

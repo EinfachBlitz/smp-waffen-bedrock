@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:f_laterne",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/smpw_palette"
+      },
+      "geometry": {
+        "default": "geometry.smpw.f_laterne"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

@@ -5,7 +5,7 @@ function mkPlayer(id, x) {
   return { id, typeId: "minecraft:player", isValid: true, isSneaking: false, isOnGround: true, location: { x, y: 64, z: 0 },
     getComponent: (c) => c === "minecraft:health" ? { currentValue: 10, effectiveMax: 20, setCurrentValue(v) { log.push(`heal:${id}:${v}`); } } :
       c === "minecraft:equippable" ? { getEquipment: () => ({ typeId: "smpw:fire_mace", getComponent: () => undefined }) } : undefined,
-    onScreenDisplay: { setActionBar: (m) => log.push(`bar:${id}:${m.rawtext[0].translate}`) },
+    onScreenDisplay: { setActionBar: (m) => log.push(`bar:${id}:${JSON.stringify(m).match(/smpw\.[a-z.]+/)?.[0]}`) },
     startItemCooldown: () => {}, addEffect: (e) => log.push(`eff:${id}:${e}`), applyKnockback: () => log.push(`knock:${id}`), setOnFire: () => log.push(`fire:${id}`),
     getViewDirection: () => ({ x: 1, y: 0, z: 0 }), getHeadLocation() { return { x: this.location.x, y: 65.6, z: 0 }; },
     getBlockFromViewDirection: () => ({ block: { location: { x: 20, y: 70, z: 0 } }, faceLocation: { x: 0.5, y: 1, z: 0.5 } }) };
@@ -13,9 +13,10 @@ function mkPlayer(id, x) {
 const near = mkPlayer("near", 5), far = mkPlayer("far", 100), far2 = mkPlayer("far2", 102);
 const dim = { id: "minecraft:overworld", getEntities: () => [near, far, far2], getPlayers: () => [far, far2], spawnParticle() {}, playSound() {}, getBlock: () => ({ isAir: true }) };
 for (const p of [near, far, far2]) p.dimension = dim;
+for (const x of [near, far, far2]) M.__fill(x);
 M.world.getAllPlayers = () => [near, far, far2];
 await import("./scripts/main.js");
-const reg = {}; for (const fn of M.__subs.startup) fn({ itemComponentRegistry: { registerCustomComponent: (n, c) => (reg[n] = c) } });
+const reg = {}; for (const fn of M.__subs.startup) fn(M.__registry(reg));
 M.__advance(2);
 // Schutzzone: Fähigkeit am Spawn gesperrt, außerhalb erlaubt
 reg["smpw:element_mace"].onUse({ source: near, itemStack: { getComponent: () => undefined } }, { params: { element: "poison" } });

@@ -21,5 +21,65 @@
   },
   "smpw:ghost_stone_bricks": {
     "sound": "stone"
+  },
+  "smpw:dragon_ore": {
+    "sound": "ancient_debris"
+  },
+  "smpw:mineblox_portal": {
+    "sound": "glass"
+  },
+  "smpw:hull_plate": {
+    "sound": "metal"
+  },
+  "smpw:control_core": {
+    "sound": "metal"
+  },
+  "smpw:energy_cell": {
+    "sound": "metal"
+  },
+  "smpw:solar_panel": {
+    "sound": "metal"
+  },
+  "smpw:thruster": {
+    "sound": "metal"
+  },
+  "smpw:ship_lamp": {
+    "sound": "metal"
+  },
+  "smpw:ship_computer": {
+    "sound": "metal"
+  },
+  "smpw:moon_stone": {
+    "sound": "stone"
+  },
+  "smpw:moon_log": {
+    "sound": "wood"
+  },
+  "smpw:moon_planks": {
+    "sound": "wood"
+  },
+  "smpw:moon_leaves": {
+    "sound": "grass"
+  },
+  "smpw:rainbow_block": {
+    "sound": "stone"
+  },
+  "smpw:moon_water": {
+    "sound": "glass"
+  },
+  "smpw:laser": {
+    "sound": "metal"
+  },
+  "smpw:shield_generator": {
+    "sound": "metal"
+  },
+  "smpw:ship_camera": {
+    "sound": "metal"
+  },
+  "smpw:ship_screen": {
+    "sound": "metal"
+  },
+  "smpw:pilot_seat": {
+    "sound": "metal"
   }
 }

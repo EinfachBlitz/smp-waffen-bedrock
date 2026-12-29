@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "smpw:moon_planks"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "L"
+    ],
+    "key": {
+      "L": {
+        "item": "smpw:moon_log"
+      }
+    },
+    "unlock": [
+      {
+        "item": "smpw:moon_log"
+      }
+    ],
+    "result": {
+      "item": "smpw:moon_planks",
+      "count": 4
+    }
+  }
+}

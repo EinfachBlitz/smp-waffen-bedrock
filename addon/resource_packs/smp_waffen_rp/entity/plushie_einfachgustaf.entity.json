@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:plushie_einfachgustaf",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plushies/plushie_einfachgustaf"
+      },
+      "geometry": {
+        "default": "geometry.smpw.plushie_einfachgustaf"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

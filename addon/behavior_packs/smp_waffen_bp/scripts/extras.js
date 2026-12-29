@@ -3,21 +3,30 @@
 import { DisplaySlotId, system, world } from "@minecraft/server";
 import { HEAL, HOOK, NS, SCOREBOARD, TPS } from "./config.js";
 import { grantNoFall, safe, tryCooldown, v } from "./util.js";
+import { flash } from "./hud.js";
 
 // --- Kills und Tode ---------------------------------------------------------------
-const OBJ = { kills: [`${NS}_kills`, "Kills"], deaths: [`${NS}_deaths`, "Tode"] };
+const OBJ = {
+  kills: [`${NS}_kills`, "Kills"],
+  deaths: [`${NS}_deaths`, "Tode"],
+  mine: [`${NS}_mine`, "Mine"],
+  amethyst: [`${NS}_amethyst`, "Amethysten"],
+};
 
 function objective(key) {
   const [id, name] = OBJ[key];
   return world.scoreboard.getObjective(id) ?? world.scoreboard.addObjective(id, name);
 }
+/** Punktestand-Liste (auch für economy.js) */
+export const scoreObjective = (key) => safe("Punkteliste", () => objective(key));
 
 if (SCOREBOARD.enabled) {
-  let showKills = true;
+  let i = 0;
   const show = () =>
     safe("Seitenleiste", () => {
-      world.scoreboard.setObjectiveAtDisplaySlot(DisplaySlotId.Sidebar, { objective: objective(showKills ? "kills" : "deaths") });
-      showKills = !showKills;
+      const list = SCOREBOARD.cycle.filter((k) => OBJ[k]);
+      world.scoreboard.setObjectiveAtDisplaySlot(DisplaySlotId.Sidebar, { objective: objective(list[i % list.length]) });
+      i++;
     });
   system.run(show);
   system.runInterval(show, Math.max(1, Math.round(SCOREBOARD.switchSeconds * TPS)));
@@ -56,7 +65,7 @@ export const healingStaffComponent = {
       }
       safe("Ton", () => dim.playSound("random.levelup", player.location));
       safe("Anzeige", () =>
-        player.onScreenDisplay.setActionBar({ rawtext: [{ translate: `${NS}.heal.done`, with: [String(healed)] }] })
+        flash(player, { rawtext: [{ translate: `${NS}.heal.done`, with: [String(healed)] }] })
       );
     });
   },
@@ -72,7 +81,7 @@ export const grapplingHookComponent = {
       if (!player?.isValid) return;
       const hit = safe("Ziel", () => player.getBlockFromViewDirection({ maxDistance: HOOK.range }));
       if (!hit) {
-        safe("Anzeige", () => player.onScreenDisplay.setActionBar({ rawtext: [{ translate: `${NS}.hook.notarget` }] }));
+        safe("Anzeige", () => flash(player, { rawtext: [{ translate: `${NS}.hook.notarget` }] }));
         return;
       }
       if (!tryCooldown(player, `${NS}:hook`, HOOK.cooldown, ev.itemStack)) return;

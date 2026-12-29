@@ -7,13 +7,14 @@ const item = { typeId: "smpw:god_mace", props: {}, lore: null,
 const dim = { getEntities: () => [], spawnParticle() {}, playSound() {}, spawnEntity: () => ({ id: "x", getComponent: () => undefined }), getBlock: () => ({ isAir: true }) };
 const player = { id: "p1", typeId: "minecraft:player", isValid: true, isSneaking: true, isOnGround: true, location: { x: 0, y: 64, z: 0 }, dimension: dim,
   getComponent: (c) => c === "minecraft:equippable" ? { getEquipment: () => item, setEquipment: () => log.push("setEquip") } : undefined,
-  onScreenDisplay: { setActionBar: (m) => log.push("bar:" + m.rawtext[0].with.rawtext[0].translate) },
+  onScreenDisplay: { setActionBar: (m) => log.push("bar:" + JSON.stringify(m).match(/smpw\.element\.[a-z]+/)?.[0]) },
   playSound() {}, startItemCooldown: (c, t) => log.push(`cd:${c}:${t}`), addEffect: (e) => log.push("eff:" + e),
   getViewDirection: () => ({ x: 1, y: 0, z: 0 }), getHeadLocation: () => ({ x: 0, y: 65.6, z: 0 }), applyKnockback: () => log.push("knock"), extinguishFire() {} };
+for (const x of [player]) M.__fill(x);
 M.world.getAllPlayers = () => [player];
 await import("./scripts/main.js");
 const reg = {};
-for (const fn of M.__subs.startup) fn({ itemComponentRegistry: { registerCustomComponent: (n, c) => (reg[n] = c) } });
+for (const fn of M.__subs.startup) fn(M.__registry(reg));
 const g = reg["smpw:god_mace"];
 const seq = [];
 for (let i = 0; i < 9; i++) { g.onUse({ source: player, itemStack: item }); seq.push(item.props["smpw:element"]); M.__advance(11); }

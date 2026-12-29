@@ -1,0 +1,59 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.smpw.ship_part.place": {
+      "loop": true,
+      "bones": {
+        "base": {
+          "rotation": [
+            0,
+            "q.property('smpw:turn') * 90 - q.body_y_rotation",
+            0
+          ]
+        },
+        "offset": {
+          "position": [
+            "q.property('smpw:dx') * 16",
+            "q.property('smpw:dy') * 16",
+            "-q.property('smpw:dz') * 16"
+          ]
+        },
+        "rightItem": {
+          "scale": 2.667,
+          "rotation": [
+            -20,
+            225,
+            0
+          ],
+          "position": [
+            -10.794,
+            10.957,
+            -10.794
+          ]
+        }
+      }
+    },
+    "animation.smpw.ship_shield.place": {
+      "loop": true,
+      "bones": {
+        "base": {
+          "rotation": [
+            0,
+            "q.property('smpw:turn') * 90 - q.body_y_rotation",
+            0
+          ]
+        },
+        "offset": {
+          "position": [
+            "q.property('smpw:dx') * 16",
+            "q.property('smpw:dy') * 16",
+            "-q.property('smpw:dz') * 16"
+          ]
+        },
+        "ball": {
+          "scale": "q.property('smpw:size') / 2"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "smpw:dragon_sword",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
+    },
+    "components": {
+      "minecraft:icon": "smpw_dragon_sword",
+      "minecraft:display_name": {
+        "value": "item.smpw:dragon_sword.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:fire_resistant": {
+        "value": true
+      },
+      "minecraft:rarity": "epic",
+      "minecraft:durability": {
+        "max_durability": 2031
+      },
+      "minecraft:damage": {
+        "value": 8
+      },
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:netherite_ingot"
+            ],
+            "repair_amount": 508
+          },
+          {
+            "items": [
+              "smpw:dragon_sword"
+            ],
+            "repair_amount": "context.other->q.remaining_durability + 0.05 * context.other->q.max_durability"
+          }
+        ]
+      },
+      "minecraft:digger": {
+        "use_efficiency": true,
+        "destroy_speeds": [
+          {
+            "block": "minecraft:web",
+            "speed": 15
+          },
+          {
+            "block": {
+              "tags": "q.any_tag('minecraft:is_sword_item_destructible')"
+            },
+            "speed": 2
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_sword",
+          "minecraft:is_tool",
+          "minecraft:netherite_tier"
+        ]
+      },
+      "smpw:tool": {
+        "kind": "sword"
+      },
+      "smpw:dragon_tool": {
+        "kind": "sword"
+      },
+      "minecraft:cooldown": {
+        "category": "smpw:dragon_sword",
+        "duration": 5,
+        "type": "use"
+      }
+    }
+  }
+}

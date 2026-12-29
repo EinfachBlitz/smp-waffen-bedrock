@@ -9,6 +9,26 @@ import { forgetExtras, grapplingHookComponent, healingStaffComponent } from "./e
 import { godMaceComponent } from "./god.js";
 import { toolComponent } from "./tools.js";
 import { forgetPlayer, safe } from "./util.js";
+import "./stats.js";
+import { dragonToolComponent, forgetDragon } from "./dragon.js";
+import { forgetHud } from "./hud.js";
+import { registerRankCommands } from "./ranks.js";
+import "./fly.js";
+import { forgetTitles } from "./titles.js";
+import "./names.js";
+import { forgetMineblox, registerMinebloxCommands } from "./mineblox.js";
+import { forgetPlots, registerPlotCommands } from "./plots.js";
+import { forgetPortal } from "./portal.js";
+import { registerEconomyCommands } from "./economy.js";
+import { registerPerkCommands } from "./perks.js";
+import { forgetArmor, registerArmorCommands } from "./armor.js";
+import { forgetPlaced, plushieComponent } from "./placed.js";
+import { registerRewardCommands } from "./rewards.js";
+import { registerMarketCommands } from "./market.js";
+import "./space.js";
+import "./ship.js";
+import "./ship_weapons.js";
+import "./ticktime.js";
 
 system.beforeEvents.startup.subscribe((ev) => {
   safe("Komponenten registrieren", () => {
@@ -18,7 +38,17 @@ system.beforeEvents.startup.subscribe((ev) => {
     ev.itemComponentRegistry.registerCustomComponent(`${NS}:god_mace`, godMaceComponent);
     ev.itemComponentRegistry.registerCustomComponent(`${NS}:healing_staff`, healingStaffComponent);
     ev.itemComponentRegistry.registerCustomComponent(`${NS}:grappling_hook`, grapplingHookComponent);
+    ev.itemComponentRegistry.registerCustomComponent(`${NS}:dragon_tool`, dragonToolComponent);
+    ev.itemComponentRegistry.registerCustomComponent(`${NS}:plushie`, plushieComponent);
   });
+  safe("Befehle registrieren", () => registerRankCommands(ev.customCommandRegistry));
+  safe("Mineblox-Befehle registrieren", () => registerMinebloxCommands(ev.customCommandRegistry));
+  safe("Plot-Befehle registrieren", () => registerPlotCommands(ev.customCommandRegistry));
+  safe("Wirtschafts-Befehle registrieren", () => registerEconomyCommands(ev.customCommandRegistry));
+  safe("Rang-Befehle (Vorteile) registrieren", () => registerPerkCommands(ev.customCommandRegistry));
+  safe("Rüstungs-Befehle registrieren", () => registerArmorCommands(ev.customCommandRegistry));
+  safe("Code-/Plushie-Befehle registrieren", () => registerRewardCommands(ev.customCommandRegistry));
+  safe("Markt registrieren", () => registerMarketCommands(ev.customCommandRegistry));
 });
 
 world.afterEvents.playerLeave.subscribe((ev) =>
@@ -26,6 +56,14 @@ world.afterEvents.playerLeave.subscribe((ev) =>
     forgetPlayer(ev.playerId);
     forgetCombat(ev.playerId);
     forgetExtras(ev.playerId);
+    forgetDragon(ev.playerId);
+    forgetHud(ev.playerId);
+    forgetTitles(ev.playerId);
+    forgetMineblox(ev.playerId);
+    forgetPlots(ev.playerId);
+    forgetPortal(ev.playerId);
+    forgetArmor(ev.playerId);
+    forgetPlaced(ev.playerId);
   })
 );
 

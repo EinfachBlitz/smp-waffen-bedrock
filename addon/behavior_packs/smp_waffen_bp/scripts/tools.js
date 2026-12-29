@@ -4,6 +4,8 @@
 
 import { BlockPermutation } from "@minecraft/server";
 import { damageMainhand, debug, safe } from "./util.js";
+import { farMine } from "./dragon.js";
+import { canBuildAt } from "./plotgrid.js";
 
 const STRIP = {};
 for (const w of ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak"]) {
@@ -38,6 +40,12 @@ function airAbove(block) {
 
 /** Custom Component smpw:tool – Parameter { kind: "sword"|"pickaxe"|"axe"|"shovel"|"hoe" } */
 export const toolComponent = {
+  // Spitzhacke + Drachenhelm: Tippen/Rechtsklick auf einen fernen Block baut ihn ab (Rest prüft farMine)
+  onUse(ev, params) {
+    if (params?.params?.kind !== "pickaxe" || ev.source?.typeId !== "minecraft:player") return;
+    farMine(ev.source, ev.itemStack, "Benutzen");
+  },
+
   onMineBlock(ev, params) {
     safe("Werkzeug abbauen", () => {
       if (ev.source?.typeId !== "minecraft:player" || !ev.itemStack) return;
@@ -59,6 +67,7 @@ export const toolComponent = {
       const before = ev.usedOnBlockPermutation?.type.id;
       const now = block.typeId;
       if (before !== now) return; // schon vom Spiel umgewandelt
+      if (!canBuildAt(player, block.dimension, block.location)) return; // Plotwelt: fremdes Plot
       if (kind === "axe" && STRIP[now]) {
         convert(block, STRIP[now], ["pillar_axis"]);
         block.dimension.playSound("use.wood", block.center());

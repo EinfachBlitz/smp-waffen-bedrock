@@ -1,0 +1,14 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/rainbow_block",
+    "atlas_tile": "smpw_rainbow_block",
+    "ticks_per_frame": 10,
+    "blend_frames": true
+  },
+  {
+    "flipbook_texture": "textures/blocks/moon_water",
+    "atlas_tile": "smpw_moon_water",
+    "ticks_per_frame": 6,
+    "blend_frames": true
+  }
+]

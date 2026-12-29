@@ -25,7 +25,7 @@ Object.assign(player, { dimension: dim, getViewDirection: () => ({ x: 1, y: 0, z
 other.dimension = dim;
 await import("./scripts/main.js");
 const reg = {};
-for (const fn of M.__subs.startup) fn({ itemComponentRegistry: { registerCustomComponent: (n, c) => (reg[n] = c) } });
+for (const fn of M.__subs.startup) fn(M.__registry(reg));
 const em = reg["smpw:element_mace"];
 for (const el of ["poison", "ice", "fire", "invisibility", "wind", "flight", "arrow", "water"]) {
   em.onUse({ source: player, itemStack: { getComponent: () => undefined } }, { params: { element: el } });
@@ -38,6 +38,7 @@ console.log("zweiter Einsatz blockiert:", calls.length === before);
 reg["smpw:arrow_rain"].onUse({ source: player, itemStack: { typeId: "smpw:emerald_axe", getComponent: () => undefined } });
 M.__advance(200);
 // Schmetterangriff: Spieler fällt 5 Blöcke
+for (const x of [player]) M.__fill(x);
 M.world.getAllPlayers = () => [player];
 player.isOnGround = false; player.location = { x: 0, y: 70, z: 0 }; M.__advance(1);
 player.location = { x: 0, y: 65, z: 0 }; M.__advance(1);

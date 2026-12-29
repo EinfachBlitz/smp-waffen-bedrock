@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:alien",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/smpw_palette"
+      },
+      "geometry": {
+        "default": "geometry.smpw.alien"
+      },
+      "animations": {
+        "move": "animation.smpw.alien.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#8fd14a",
+        "overlay_color": "#7a3ec8"
+      }
+    }
+  }
+}

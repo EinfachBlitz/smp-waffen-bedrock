@@ -6,6 +6,6 @@ cd "$(dirname "$0")/../.."
 D=$(mktemp -d); trap 'rm -rf "$D"' EXIT
 cp tools/smoke/*.mjs "$D"/
 mkdir "$D/scripts" && cp addon/behavior_packs/smp_waffen_bp/scripts/*.js "$D/scripts/"
-sed -i 's#"@minecraft/server"#"../mock.mjs"#' "$D"/scripts/*.js
+sed -i -e 's#"@minecraft/server"#"../mock.mjs"#' -e 's#"@minecraft/server-ui"#"../mock-ui.mjs"#' "$D"/scripts/*.js
 cd "$D"
-for t in abilities god extras; do echo "== $t"; node "$t.mjs" 2>&1 | grep -v "SMP Waffen geladen"; done
+for t in abilities god extras stats dragon mineblox economy ranks rewards ship; do echo "== $t"; node "$t.mjs" 2>&1 | grep -v "SMP Waffen geladen"; done

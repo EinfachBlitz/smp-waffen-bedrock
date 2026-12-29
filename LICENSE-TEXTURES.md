@@ -10,3 +10,6 @@ Namensnennung / Attribution: „SMP Waffen“ – Gregor and the SMP Waffen cont
 
 Die Geist-Blöcke enthalten keine Texturdateien, sie verweisen nur auf die Vanilla-Texturen des Spiels. /
 The ghost blocks contain no texture files; they only reference the game's vanilla textures.
+
+**Ausnahme / Exception:** Die Plushies (`plushie_*`) sind Figuren anderer Personen nachempfunden und stehen nicht unter dieser Lizenz. /
+The plushies (`plushie_*`) are modelled on other people's characters and are not covered by this license.

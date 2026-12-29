@@ -1,0 +1,27 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "smpw:dragon_ore_feature"
+    },
+    "count": 2,
+    "discard_chance_on_air_exposure": 1,
+    "replace_rules": [
+      {
+        "places_block": "smpw:dragon_ore",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:tuff",
+          "minecraft:granite",
+          "minecraft:diorite",
+          "minecraft:andesite",
+          "minecraft:netherrack",
+          "minecraft:basalt",
+          "minecraft:blackstone",
+          "minecraft:end_stone"
+        ]
+      }
+    ]
+  }
+}

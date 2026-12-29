@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:ship_shield",
+      "materials": {
+        "default": "entity_alphablend"
+      },
+      "textures": {
+        "default": "textures/entity/ship_shield"
+      },
+      "geometry": {
+        "default": "geometry.smpw.ship_shield"
+      },
+      "animations": {
+        "place": "animation.smpw.ship_shield.place"
+      },
+      "scripts": {
+        "animate": [
+          "place"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

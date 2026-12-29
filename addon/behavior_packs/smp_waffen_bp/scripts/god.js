@@ -3,12 +3,13 @@
 // Rechtsklick = Fähigkeit des gewählten Elements, Schleichen + Rechtsklick = nächstes Element,
 // Anzeige in der Actionbar und im Tooltip, halbe Abklingzeiten (eine gemeinsame, sichtbar am Kolben), unzerstörbar.
 
-import { EquipmentSlot, system, world } from "@minecraft/server";
-import { ELEMENTS, ELEMENT_ORDER, GOD, NS, TPS } from "./config.js";
+import { EquipmentSlot } from "@minecraft/server";
+import { ELEMENTS, ELEMENT_ORDER, GOD, NS } from "./config.js";
 import { registerHoldEffects, registerMace } from "./combat.js";
 import { applyHit, useAbility } from "./elements.js";
 import { debug, safe, tryCooldown } from "./util.js";
 import { blockedBySpawnZone } from "./zone.js";
+import { addHudLine, refreshHud } from "./hud.js";
 
 export const GOD_ID = `${NS}:god_mace`;
 const PROP = `${NS}:element`;
@@ -22,12 +23,11 @@ function elementOf(item) {
   return ELEMENT_ORDER.includes(el) ? el : ELEMENT_ORDER[0];
 }
 
-function showElement(player, el) {
-  safe("Actionbar", () =>
-    player.onScreenDisplay.setActionBar({
-      rawtext: [{ translate: `${NS}.god.selected`, with: { rawtext: [{ translate: `${NS}.element.${el}` }] } }],
-    })
-  );
+function elementLine(el) {
+  return { rawtext: [{ translate: `${NS}.god.selected`, with: { rawtext: [{ translate: `${NS}.element.${el}` }] } }] };
+}
+function showElement(player) {
+  refreshHud(player); // sofort neu anzeigen (Zeile kommt aus addHudLine unten)
 }
 
 function setElement(player, item, el) {
@@ -69,12 +69,8 @@ export const godMaceComponent = {
   },
 };
 
-// Anzeige, solange der Gottstreitkolben in der Hand ist
-system.runInterval(() => {
-  for (const p of world.getAllPlayers()) {
-    safe("Gottstreitkolben Anzeige", () => {
-      const item = p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
-      if (item?.typeId === GOD_ID) showElement(p, elementOf(item));
-    });
-  }
-}, Math.max(1, Math.round(GOD.actionbarSeconds * TPS)));
+// Anzeige, solange der Gottstreitkolben in der Hand ist (gemeinsame Anzeige, siehe hud.js)
+addHudLine((p) => {
+  const item = p.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
+  return item?.typeId === GOD_ID ? elementLine(elementOf(item)) : undefined;
+});

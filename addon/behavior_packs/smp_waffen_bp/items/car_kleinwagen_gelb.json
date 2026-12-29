@@ -1,0 +1,21 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "smpw:car_kleinwagen_gelb",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "smpw_car_kleinwagen_gelb",
+      "minecraft:display_name": {
+        "value": "item.smpw:car_kleinwagen_gelb.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:entity_placer": {
+        "entity": "smpw:car_kleinwagen_gelb"
+      }
+    }
+  }
+}

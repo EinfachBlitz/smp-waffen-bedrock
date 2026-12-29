@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "smpw:plushie_ukri",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plushies/plushie_ukri"
+      },
+      "geometry": {
+        "default": "geometry.smpw.plushie_ukri"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

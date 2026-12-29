@@ -1,0 +1,81 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "smpw:shield_generator",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "smpw:light": [
+          0,
+          1
+        ]
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.smpw:shield_generator.name",
+      "minecraft:geometry": {
+        "identifier": "geometry.smpw.shield_generator"
+      },
+      "minecraft:tags": [
+        "minecraft:is_pickaxe_item_destructible"
+      ],
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:map_color": "#8a93a3",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "smpw_shield_side",
+          "render_method": "opaque"
+        },
+        "top": {
+          "texture": "smpw_shield_top",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": [
+        {
+          "origin": [
+            -8,
+            0,
+            -8
+          ],
+          "size": [
+            16,
+            8,
+            16
+          ]
+        }
+      ],
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          8,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('smpw:light') == 1",
+        "components": {
+          "minecraft:geometry": {
+            "identifier": "geometry.smpw.shield_generator_on"
+          },
+          "minecraft:light_emission": 7
+        }
+      }
+    ]
+  }
+}
