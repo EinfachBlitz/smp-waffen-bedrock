@@ -7,7 +7,7 @@ import { BlockPermutation, ButtonState, InputButton, InputPermissionCategory, sy
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { NS, POWER, SHIP, SPACE } from "./config.js";
 import { debug, grantNoFall, isCreative, safe } from "./util.js";
-import { canBuildAt, inMineblox } from "./plotgrid.js";
+import { canBuildAt, inMineblox, isOp } from "./plotgrid.js";
 import { inSpawnZoneAt } from "./zone.js";
 import { besidePlanet, creatorPassword, findRoom, inSpace, isBuilt, rememberHome, route, spaceHint } from "./space.js";
 import { isOwner } from "./ranks.js";
@@ -591,7 +591,8 @@ function fly(fl) {
   const to = route(fl.dim, fl.last, fl.s.h);
   if (to?.ask) {
     if (fl.asking || system.currentTick < (fl.askAgain ?? 0)) return setVertical(carrier, 0);
-    return askPassword(fl, to);
+    if (SPACE.creatorCode !== 0) return askPassword(fl, to);
+    return travel(fl, isOp(p) || isOwner(p) ? to.right : { ...to.wrong, text: "§eFür den Creatorplaneten ist noch kein Passwort festgelegt. Solange kommen nur Operatoren hin." });
   }
   if (to) return travel(fl, to);
   const look = p.getRotation();

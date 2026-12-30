@@ -8,4 +8,15 @@ cp tools/smoke/*.mjs "$D"/
 mkdir "$D/scripts" && cp addon/behavior_packs/smp_waffen_bp/scripts/*.js "$D/scripts/"
 sed -i -e 's#"@minecraft/server"#"../mock.mjs"#' -e 's#"@minecraft/server-ui"#"../mock-ui.mjs"#' "$D"/scripts/*.js
 cd "$D"
-for t in abilities god extras stats dragon mineblox economy ranks rewards ship; do echo "== $t"; node "$t.mjs" 2>&1 | grep -v "SMP Waffen geladen"; done
+# Alle Tests gleichzeitig, danach auswerten: Absturz, „FEHLER …“, „Fehler: n“ oder „Warnungen: n“ (n > 0) → Exit 1
+TESTS="abilities god extras stats dragon mineblox economy ranks rewards ship"
+for t in $TESTS; do (rc=0; node "$t.mjs" >"$t.log" 2>&1 || rc=$?; echo "$rc" >"$t.rc") & done
+wait
+bad=""
+for t in $TESTS; do
+  echo "== $t"
+  grep -v "SMP Waffen geladen" "$t.log" || true
+  if [ "$(cat "$t.rc")" != 0 ] || ! grep -q . "$t.log" || grep -qE "FEHLER|Fehler: [1-9]|Warnungen: [1-9]|^WARN" "$t.log"; then bad="$bad $t"; fi
+done
+if [ -n "$bad" ]; then echo "TESTS FEHLGESCHLAGEN:$bad" >&2; exit 1; fi
+echo "TESTS OK"

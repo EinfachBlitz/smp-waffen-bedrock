@@ -6,6 +6,7 @@ const dim = { id: "minecraft:overworld" };
 const pl = (name, op) => ({ id: name, name, typeId: "minecraft:player", isValid: true, playerPermissionLevel: op ? 2 : 1, location: { x: 1.5, y: 64, z: -3.2 }, dimension: dim,
   getComponent: (c) => (c === "minecraft:equippable" ? { getEquipment: () => ({ typeId: "smpw:god_mace" }) } : undefined) });
 const a = pl("A", false), b = pl("B", true);
+(await import("./scripts/config.js")).STATS.enabled = true; // in der öffentlichen Fassung aus
 await import("./scripts/main.js");
 const fire = (n, e) => M.__subs[n].forEach((f) => f(e));
 fire("entityDie", { deadEntity: b, damageSource: { cause: "entityAttack", damagingEntity: a } });

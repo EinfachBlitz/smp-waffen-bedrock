@@ -187,7 +187,7 @@ export const GHOST = {
 // --- Statistik-Protokoll für die Stats-Seite ----------------------------------
 // Ereignisse gehen gebündelt als Zeile „[SMPSTAT] [...]“ in die Server-Konsole; der Sammler auf dem Server liest sie aus `docker logs`.
 export const STATS = {
-  enabled: true,
+  enabled: false, // true: Spielernamen und Koordinaten landen im Server-Log (nur mit eigener Stats-Seite sinnvoll)
   flushTicks: 20, // höchstens eine Sammelzeile pro Sekunde …
   maxPerLine: 40, // … mit so vielen Ereignissen (Rest in weiteren Zeilen)
   mobKills: true, // auch Kills von Mobs durch Spieler protokollieren
@@ -333,8 +333,8 @@ export const PLUSHIE_COMMANDS = {
 
 // --- W4 Codes (/code <name>, je Spieler einmal, ohne Zeitlimit) -----------------------------------
 const IRON_TOOLS = ["sword", "pickaxe", "axe", "shovel", "hoe"].map((t) => [`minecraft:iron_${t}`, 1]);
-// Beispiel-Codes: vor dem Einsatz eigene Namen vergeben!
-export const CODES = {
+// Beispiele, NICHT aktiv: Die Namen kann hier jeder lesen. Eigene Codes mit eigenen Namen unten in CODES eintragen.
+export const CODE_EXAMPLES = {
   demodrache: { desc: "ein Drachen-Werkzeug oder -Rüstungsteil", choose: ["sword", "pickaxe", "axe", "helmet", "chestplate", "leggings", "boots"].map((t) => `smpw:dragon_${t}`) },
   demofeuer: { desc: "50.000 Mine, Eisenrüstung, Eisenwerkzeuge, 3 Plattenspieler, Plushie MiniFire", mine: 50_000,
     items: [...["helmet", "chestplate", "leggings", "boots"].map((t) => [`minecraft:iron_${t}`, 1]), ...IRON_TOOLS, ["minecraft:jukebox", 3]],
@@ -347,6 +347,8 @@ export const CODES = {
   demohai: { desc: "Plushie EinfachGustaf", plushie: "plushie_einfachgustaf" },
   demopink: { desc: "Plushie EinfachEmmy", plushie: "plushie_einfachemmy" },
 };
+/** Aktive Codes für /code (Aufbau wie in CODE_EXAMPLES). Ab Werk leer. */
+export const CODES = {};
 
 // --- W5 Markt (/markt) – Preise in Mine, Liste in scripts/prices.js -----------------------------------
 export const MARKET = {
@@ -459,7 +461,7 @@ export const SPACE = {
   endRadius: 7,
   creatorDistance: 100, // von der Erde; steht immer hinter dem Mond, 50 Blöcke Abstand zu ihm (EinfachBlitz, 26.12.)
   creatorRadius: 6,
-  creatorCode: 603408820, // Prüfzahl des Passworts (FNV-1a über die Kleinschreibung). Beispiel: "mondstein" – vor dem Einsatz ändern!
+  creatorCode: 0, // Prüfzahl des Passworts (siehe README). 0 = keins festgelegt, dann kommen nur Operatoren hin. Nur ein Rätsel im Spiel, kein Schutz
   leaveHoldTicks: 60, // im Nether: so lange Springen halten = zurück in den Weltraum
   village: { x: 48, y: 74, z: 48, radius: 30, aliens: 10, version: 1 },
   moonArrival: { x: 0.5, y: 140, z: 0.5 },

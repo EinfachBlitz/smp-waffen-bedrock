@@ -29,20 +29,27 @@ In den Welteinstellungen beide Packs („SMP Waffen BP“ und „SMP Waffen RP�
 1. `smp_waffen_bp` nach `behavior_packs/`, `smp_waffen_rp` nach `resource_packs/` kopieren.
 2. In `worlds/<Weltname>/world_behavior_packs.json` bzw. `world_resource_packs.json` eintragen (vorhandene Einträge behalten):
    ```json
-   [{ "pack_id": "8dd0b0e4-31f6-4719-9256-81da7b83bf7c", "version": [0, 17, 4] }]
+   [{ "pack_id": "8dd0b0e4-31f6-4719-9256-81da7b83bf7c", "version": [0, 17, 5] }]
    ```
    ```json
-   [{ "pack_id": "1447394e-8f07-4877-81c4-321a92468cde", "version": [0, 17, 4] }]
+   [{ "pack_id": "1447394e-8f07-4877-81c4-321a92468cde", "version": [0, 17, 5] }]
    ```
 3. In `server.properties` `texturepack-required=true`, Server neu starten. Im Log muss der Pack-Stack beide Packs zeigen.
 
-**Vor dem Einsatz auf deinem Server ändern** (beides in
-[`config.js`](addon/behavior_packs/smp_waffen_bp/scripts/config.js)):
-- `CODES`: Die Codes im Repository sind Beispiele, jeder kann sie hier lesen.
-- `SPACE.creatorCode`: Prüfzahl für das Passwort des Creatorplaneten. Das Beispiel-Passwort ist `mondstein`. Neue Prüfzahl:
+**Auf deinem Server einstellen** (alles in [`config.js`](addon/behavior_packs/smp_waffen_bp/scripts/config.js), ab Werk aus):
+- `CODES`: Codes für `/code`, ab Werk leer. Vorlagen stehen in `CODE_EXAMPLES`. Gib deinen Codes eigene Namen, die Namen der Vorlagen kann
+  hier jeder lesen.
+- `SPACE.creatorCode`: Prüfzahl für das Passwort des Creatorplaneten. Ab Werk `0` = kein Passwort, dann kommen nur Operatoren und Owner hin.
+  Prüfzahl für dein Passwort:
   ```bash
-  node -e 'let h=2166136261;for(const c of process.argv[1].toLowerCase())h=Math.imul(h^(c.codePointAt(0)&255),16777619)>>>0;console.log(h)' "neues passwort"
+  node -e 'let h=2166136261;for(const c of process.argv[1].toLowerCase())h=Math.imul(h^(c.codePointAt(0)&255),16777619)>>>0;console.log(h)' "dein passwort"
   ```
+  Das Passwort ist ein **Rätsel im Spiel, kein Schutz**: Die kurze Prüfzahl lässt sich leicht knacken. Nimm keins, das du woanders benutzt.
+- `STATS.enabled`: Protokoll für eine eigene Statistik-Seite, siehe Datenschutz.
+
+**Datenschutz:** Mit `STATS.enabled: true` schreibt das Add-on **Spielernamen, Koordinaten**, Kämpfe, abgebaute und gesetzte Blöcke, Drops,
+Essen, Spielmodus-Wechsel sowie Beitritt und Verlassen ins Server-Log (`[SMPSTAT]`). Ab Werk ist das aus. Schalte es nur ein, wenn du die Daten
+wirklich auswertest, und sag deinen Mitspielern Bescheid. Bis 0.17.4 war es ab Werk an.
 
 **Owner** werden in der Server-Konsole festgelegt, siehe Kopf von
 [`ranks.js`](addon/behavior_packs/smp_waffen_bp/scripts/ranks.js).
@@ -90,7 +97,9 @@ gear, a plot world, an economy with ranks and a market, 50 pieces of furniture, 
 
 - Stable Script API only (`@minecraft/server` 2.12.0). Tested on BDS 1.26.71.
 - Item names in German and English. The [feature list](FUNKTIONEN.md) and code comments are in German.
-- Before running it on a server, change the example `CODES` and `SPACE.creatorCode` in `config.js`.
+- Off by default, set in `config.js`: `CODES` (redeem codes, templates in `CODE_EXAMPLES`), `SPACE.creatorCode` (creator planet password; `0` =
+  operators and owners only; an in-game riddle, not a security feature) and `STATS.enabled`.
+- Privacy: `STATS.enabled: true` writes player names, coordinates and actions to the server log. Up to 0.17.4 this was on by default.
 
 Install: open the `.mcaddon` from [Releases](../../releases), or copy both pack folders to a dedicated server and add them to
 `world_behavior_packs.json` / `world_resource_packs.json` (UUIDs above). Build: see “Selbst bauen” (Node.js ≥ 20, Python 3 + Pillow).

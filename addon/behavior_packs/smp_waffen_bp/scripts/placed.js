@@ -69,8 +69,9 @@ export const plushieComponent = {
             const eq = p.getComponent("minecraft:equippable");
             const it = eq?.getEquipment(EquipmentSlot.Mainhand);
             if (it?.typeId === typeId) {
-              if (it.amount > 1) it.amount -= 1;
-              eq.setEquipment(EquipmentSlot.Mainhand, it.amount > 1 || it.amount === 0 ? it : undefined);
+              const rest = it.amount - 1;
+              if (rest > 0) it.amount = rest;
+              eq.setEquipment(EquipmentSlot.Mainhand, rest > 0 ? it : undefined);
             }
           }
           debug(`Plushie hingestellt: ${typeId}`);

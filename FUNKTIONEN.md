@@ -109,7 +109,7 @@ und keinen Fallschaden.
 | 6 Smaragde | 1 Energiespeicher |
 | 12 Smaragde | 1 Laser |
 
-**Der Creatorplanet:** grüne Landschaft mit Bäumen, Wasser und Erzen, geschützt durch ein Passwort. Bei einem falschen Passwort bist du
+**Der Creatorplanet:** grüne Landschaft mit Bäumen, Wasser und Erzen, hinter einem Passwort-Rätsel (Passwort in `config.js`; ohne festgelegtes Passwort kommen nur Operatoren und Owner hin). Bei einem falschen Passwort bist du
 mit dem Schiff wieder auf der Erde.
 
 ## Drachen-Mod
@@ -170,8 +170,8 @@ Dazu gibt es Team-Ränge (Sup, Sup+, Mod, Mod+, Admin, OpAdmin). Sie sind nur An
 ## Codes
 
 `/code <Name>` löst einen Code ein, jeder Spieler jeden Code einmal. Belohnungen sind zum Beispiel ein Drachen-Teil nach Wahl, ein
-Axolotl-Rüstungsteil, Mine, Amethysten, Ausrüstung oder Plushies. Im Repository stehen nur **Beispiel-Codes**, eigene trägst du in
-`config.js` unter `CODES` ein.
+Axolotl-Rüstungsteil, Mine, Amethysten, Ausrüstung oder Plushies. Ab Werk ist **kein Code aktiv**, eigene trägst du in
+`config.js` unter `CODES` ein (Vorlagen: `CODE_EXAMPLES`).
 
 ## Schleim- und Axolotl-Rüstung
 

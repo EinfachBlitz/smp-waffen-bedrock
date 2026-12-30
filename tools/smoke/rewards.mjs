@@ -39,7 +39,7 @@ function mk(id, x = 0) {
     applyKnockback: (h, v) => log.push(`kb${Math.round(Math.hypot(h.x, h.z) * 10) / 10}/${Math.round(v * 100) / 100}`),
     setSpawnPoint(l) { this.spawn = l; }, camera: { fade() {} },
     getComponent(c) {
-      if (c === "minecraft:equippable") return { getEquipment: (s) => (eq[s] ? { typeId: eq[s] } : undefined) };
+      if (c === "minecraft:equippable") return { getEquipment: (s) => (typeof eq[s] === "string" ? { typeId: eq[s] } : eq[s]), setEquipment: (s, it) => (eq[s] = it) };
       if (c === "minecraft:inventory") return { container: { size: 36, get emptySlotsCount() { return slots.filter((s) => !s).length; },
         getItem: (i) => slots[i], setItem: (i, it) => (slots[i] = it),
         addItem(it) { const i = slots.findIndex((s) => !s); if (i < 0) return it; slots[i] = it; return undefined; } } };
@@ -69,7 +69,12 @@ const settle = async (n = 3) => { for (let i = 0; i < n; i++) { M.__advance(1); 
 for (const p of [A, B, O]) fire("playerSpawn", { player: p, initialSpawn: true });
 
 // --- Codes ---
-reg["cmd:smpw:code"]({ sourceEntity: A }, "FIRE"); await settle();
+const CFG = await import("./scripts/config.js");
+check("Ab Werk: keine Codes aktiv, Beispiele nicht einlösbar, Stats-Protokoll aus", Object.keys(CFG.CODES).length === 0 && !CFG.STATS.enabled);
+reg["cmd:smpw:code"]({ sourceEntity: A }, "demofeuer"); await settle();
+check("Beispiel-Code ab Werk abgelehnt", E.account("Anna").m === 1000 && /gibt es nicht/.test(msgs.at(-1)));
+Object.assign(CFG.CODES, CFG.CODE_EXAMPLES); // nur für die folgenden Tests
+reg["cmd:smpw:code"]({ sourceEntity: A }, "demofeuer"); await settle();
 check("/code demofeuer: 50.000 Mine, Plattenspieler, Plushie", E.account("Anna").m === 51000 && has(A, "minecraft:jukebox") === 3 && has(A, "smpw:plushie_minifire") === 1
   && has(A, "minecraft:iron_hoe") === 1, `${E.account("Anna").m}`);
 reg["cmd:smpw:code"]({ sourceEntity: A }, "demofeuer"); await settle();
@@ -105,6 +110,17 @@ A.isSneaking = false;
 const st = spawned.at(-1);
 check("Schleichen + Boden: Plushie steht, gehört dem Spieler", spawned.length === n0 + 1 && st.typeId === "smpw:plushie_minifire" && st.location.y === 70 && st.props["smpw:owner"] === "anna");
 
+// Stapel in der Hand: genau eins weniger (3 → 2 → 1 → leer)
+A.isSneaking = true;
+A.eq.Mainhand = new M.ItemStack("smpw:plushie_minifire", 3);
+const left = [];
+for (let i = 0; i < 3; i++) {
+  PL.plushieComponent.onUseOn({ source: A, blockFace: "Up", block: { location: { x: 5, y: 69, z: 5 } }, itemStack: { typeId: "smpw:plushie_minifire" } }); await settle();
+  left.push(A.eq.Mainhand?.amount ?? 0);
+}
+A.isSneaking = false;
+check("Hinstellen nimmt genau ein Plushie vom Stapel", left.join() === "2,1,0", left.join());
+
 // --- Plushie-Befehle, /r, Krone ---
 let r = reg["cmd:smpw:platinumdot"]({ sourceEntity: A });
 check("/platinumdot ohne Platin abgelehnt", r.status === 1);
@@ -136,6 +152,21 @@ MK.buy(B, "minecraft:diamond", 3);
 check("Kaufen: 3 Diamanten = 300 Mine", E.account("Bo").m === before - 300 && has(B, "minecraft:diamond") === 3);
 MK.sell(B, "minecraft:diamond", 5);
 check("Verkaufen: nur was da ist (3), voller Preis", E.account("Bo").m === before && has(B, "minecraft:diamond") === 0);
+{ // Verkauf nur, wenn das Geld auch ankommt
+  const eco = "smpw:eco:bo", saved = M.world.getDynamicProperty(eco), full = 2_000_000_000 - 50;
+  MK.buy(B, "minecraft:diamond", 2);
+  const acc = JSON.parse(M.world.getDynamicProperty(eco));
+  M.world.setDynamicProperty(eco, JSON.stringify({ ...acc, m: full }));
+  check("Verkaufen: Konto voll → Gegenstände bleiben", !MK.sell(B, "minecraft:diamond", 2) && has(B, "minecraft:diamond") === 2 && E.account("Bo").m === full);
+  M.world.setDynamicProperty(eco, undefined);
+  check("Verkaufen: kein Konto → Gegenstände bleiben", !MK.sell(B, "minecraft:diamond", 2) && has(B, "minecraft:diamond") === 2);
+  M.world.setDynamicProperty(eco, JSON.stringify(acc));
+  const set = M.world.setDynamicProperty; M.world.setDynamicProperty = () => { throw new Error("Test"); };
+  const w0 = warns.length, sold = MK.sell(B, "minecraft:diamond", 2);
+  M.world.setDynamicProperty = set; warns.length = w0;
+  check("Verkaufen: Speichern scheitert → Gegenstände zurück", !sold && has(B, "minecraft:diamond") === 2 && E.account("Bo").m === acc.m);
+  B.slots.fill(undefined); M.world.setDynamicProperty(eco, saved);
+}
 check("Zu teuer: kein Kauf", !MK.buy(B, "smpw:god_mace", 1) && has(B, "smpw:god_mace") === 0);
 UI.__answers.push({ selection: 0 }, { formValues: ["holz"] });
 reg["cmd:smpw:markt"]({ sourceEntity: B }); await settle(6);

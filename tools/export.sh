@@ -9,7 +9,11 @@ cd "$(dirname "$0")/.."
 node tools/gen.mjs
 python3 -B tools/textures.py >/dev/null
 for f in addon/behavior_packs/smp_waffen_bp/scripts/*.js tools/*.mjs; do node --check "$f"; done
-bash tools/smoke/test.sh | grep -E "^==|Warnungen" || true
+LOG=$(mktemp); trap 'rm -f "$LOG"' EXIT
+if bash tools/smoke/test.sh >"$LOG" 2>&1; then grep -E "^==|Warnungen|^TESTS" "$LOG"; else
+  grep -E "^==|FEHLER|Fehler: [1-9]|Warnungen: [1-9]|^WARN|Error" "$LOG" || cat "$LOG"
+  echo "Export abgebrochen: Tests fehlgeschlagen" >&2; exit 1
+fi
 if [ -n "${MCT:-}" ]; then "$MCT" --offline validate -i addon </dev/null | tail -5; else echo "mct validate übersprungen (MCT nicht gesetzt)"; fi
 V=$(node -p "require('./addon/behavior_packs/smp_waffen_bp/manifest.json').header.version.join('.')")
 OUT="dist/$V"

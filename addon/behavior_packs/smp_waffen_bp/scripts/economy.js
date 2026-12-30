@@ -29,10 +29,16 @@ export function dayKey(ms = Date.now()) {
 export function account(name) {
   return safe("Konto lesen", () => JSON.parse(world.getDynamicProperty(P_ACC + key(name)) ?? "null")) ?? undefined;
 }
+/** Gibt false zurück, wenn das Schreiben scheitert */
 function save(acc) {
-  safe("Konto schreiben", () => world.setDynamicProperty(P_ACC + key(acc.n), JSON.stringify(acc)));
+  const ok = safe("Konto schreiben", () => {
+    world.setDynamicProperty(P_ACC + key(acc.n), JSON.stringify(acc));
+    return true;
+  }) ?? false;
+  if (!ok) return false;
   const p = world.getAllPlayers().find((x) => key(x.name) === key(acc.n));
   if (p) showScores(p, acc);
+  return true;
 }
 /** Alle Konten (für Ops-Auszahlung u. Ä.) */
 export function allAccounts() {
@@ -46,14 +52,13 @@ function showScores(p, acc) {
   safe("Punkte Amethysten", () => scoreObjective("amethyst")?.setScore(p, clamp(acc.a)));
 }
 
-/** Betrag gutschreiben (negativ = abziehen). Gibt false zurück, wenn das Konto fehlt oder nicht reicht. */
+/** Betrag gutschreiben (negativ = abziehen). Gibt false zurück, wenn das Konto fehlt, nicht reicht oder nicht gespeichert werden kann. */
 export function change(name, mine = 0, amethyst = 0) {
   const acc = account(name);
   if (!acc || acc.m + mine < 0 || acc.a + amethyst < 0) return false;
   acc.m = clamp(acc.m + mine);
   acc.a = clamp(acc.a + amethyst);
-  save(acc);
-  return true;
+  return save(acc);
 }
 
 // Beitritt: Konto anlegen (Startguthaben), Op-Kennzeichen merken, Punkte setzen

@@ -41,11 +41,14 @@ const PLANETS = [
     go: (home) => ({ ask: true, right: { dim: C.creator, pos: { x: 0.5, y: 140, z: 0.5 }, text: "§6Der Creatorplanet! Ganz hoch fliegen = zurück in den Weltraum" },
       wrong: { dim: OVERWORLD, pos: earthPos(home), text: "§cFalsches Passwort! Du bist wieder auf der Erde." } }) },
 ];
-/** Prüft das Passwort des Creatorplaneten (Groß- und Kleinschreibung egal) */
+/**
+ * Prüft das Passwort des Creatorplaneten (Groß- und Kleinschreibung egal).
+ * Ein Rätsel im Spiel, keine Sicherheitsgrenze: 32 Bit FNV-1a lassen sich schnell durchprobieren. creatorCode 0 = kein Passwort festgelegt.
+ */
 export function creatorPassword(text) {
   let h = 2166136261;
   for (const c of String(text ?? "").trim().toLowerCase()) h = Math.imul(h ^ (c.codePointAt(0) & 255), 16777619) >>> 0;
-  return h === C.creatorCode;
+  return C.creatorCode !== 0 && h === C.creatorCode;
 }
 const nearEarth = () => ({ x: C.center.x, y: C.center.y, z: C.center.z + C.earthRadius + 16 });
 /** Ankunft im Weltraum neben einem Planeten: außen, beim Mond innen (außen kreist er dicht am Nether- und Endplaneten vorbei) */

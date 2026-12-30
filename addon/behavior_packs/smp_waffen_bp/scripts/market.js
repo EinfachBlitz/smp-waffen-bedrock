@@ -3,7 +3,7 @@
 
 import { CommandPermissionLevel, CustomCommandStatus, EquipmentSlot, ItemTypes, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
-import { MARKET, NS } from "./config.js";
+import { ECONOMY, MARKET, NS } from "./config.js";
 import { debug, safe } from "./util.js";
 import { account, change } from "./economy.js";
 import { fmt, giveItem, inventory, itemName, show } from "./ui.js";
@@ -83,12 +83,27 @@ export function buy(p, id, amount) {
 export function sell(p, id, amount) {
   const price = priceOf(id);
   if (!price || amount < 1) return false;
-  const n = take(p, id, Math.min(amount, count(p, id)));
-  if (!n) {
+  const want = Math.min(amount, count(p, id));
+  if (!want) {
     p.sendMessage("§cDavon hast du nichts im Inventar.");
     return false;
   }
-  change(p.name, price * n, 0);
+  // Erst prüfen, ob das Konto den Betrag aufnehmen kann, dann Gegenstände nehmen
+  const acc = account(p.name);
+  if (!acc) {
+    p.sendMessage("§cDein Konto ist gerade nicht erreichbar. Nichts verkauft.");
+    return false;
+  }
+  if (acc.m + price * want > ECONOMY.max) {
+    p.sendMessage("§cSo viel Mine passt nicht mehr auf dein Konto. Nichts verkauft.");
+    return false;
+  }
+  const n = take(p, id, want);
+  if (!change(p.name, price * n, 0)) {
+    giveItem(p, id, n);
+    p.sendMessage("§cDas hat nicht geklappt, du hast deine Gegenstände zurück.");
+    return false;
+  }
   p.sendMessage(`§aVerkauft: ${n} × für ${fmt(price * n)} Mine.`);
   return true;
 }

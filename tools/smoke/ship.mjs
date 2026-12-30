@@ -254,6 +254,9 @@ B.location = { ...A.location }; const np = fl.parts.length, key1 = [...fl.partAt
 check("Fliegendes Schiff: Teil geht kaputt, Sitz nicht", (await import("./scripts/ship.js")).partGone(fl.s, key1) === true && fl.parts.length === np - 1 && (await import("./scripts/ship.js")).partGone(fl.s, fl.seat.join(",")) === false); M.__advance(2);
 __ship.reset(); check("Nach Treffer im Flug richtig gespeichert", [...__ship.all().values()].find((x) => x.o === "anna")?.f === true);
 // --- Etappe 5: Dorf, Nether, End, Creatorplanet ---
+{ const { SPACE: C0 } = await import("./scripts/config.js"); // ab Werk kein Passwort
+  check("Ab Werk: kein Passwort gilt", C0.creatorCode === 0 && !(await import("./scripts/space.js")).creatorPassword("mondstein"));
+  C0.creatorCode = 603408820; } // nur für die folgenden Tests
 const PW = "mondstein"; // Beispiel-Passwort
 const { creatorPassword, creatorHeight, besidePlanet } = await import("./scripts/space.js");
 const V = { x: 48, y: 74, z: 48 }, mb = (x, y, z) => moonBlocks.get(`${V.x + x},${V.y + y},${V.z + z}`)?.t;
@@ -288,6 +291,17 @@ check("Creatorplanet: Menü zu = Schiff wartet", fl.phase === "flug" && fl.dim =
 UI.__answers.push({ formValues: ["Quatsch"] }); M.__advance(205); toCreator(); M.__advance(2); await wait(1); M.__advance(60);
 check("Falsches Passwort → Oberwelt", fl.dim === dim && fl.phase === "flug");
 fl.carrier.location.y = 401; M.__advance(300); check("Und wieder hoch", fl.dim === space);
+{ // kein Passwort festgelegt (Standard der öffentlichen Fassung): keine Frage, nur Operatoren und Owner kommen hin
+  const { SPACE: C } = await import("./scripts/config.js"), code = C.creatorCode, op = A.playerPermissionLevel; C.creatorCode = 0;
+  M.__advance(205); toCreator(); M.__advance(2); await wait(1); M.__advance(60);
+  check("Ohne festgelegtes Passwort: Spieler → Oberwelt", fl.dim === dim && fl.phase === "flug");
+  fl.carrier.location.y = 401; M.__advance(300);
+  A.playerPermissionLevel = 2; toCreator(); M.__advance(2); await wait(1); M.__advance(80);
+  check("Ohne festgelegtes Passwort: Operator → Creatorplanet", fl.dim.id === "smpw:creator" && fl.phase === "flug");
+  A.playerPermissionLevel = op; C.creatorCode = code;
+  fl.carrier.location.y = 221; M.__advance(60); fl.carrier.location.y = 192; M.__advance(205);
+  check("Und zurück in den Weltraum", fl.dim === space);
+}
 UI.__answers.push({ formValues: [PW] }); toCreator(); M.__advance(2); await wait(1); M.__advance(80);
 check("Richtiges Passwort → Creatorplanet", fl.dim.id === "smpw:creator" && fl.phase === "flug");
 for (let i = 0; i < 12; i++) M.__advance(50);
