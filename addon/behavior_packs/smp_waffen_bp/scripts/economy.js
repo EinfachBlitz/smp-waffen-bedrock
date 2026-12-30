@@ -27,10 +27,10 @@ export function dayKey(ms = Date.now()) {
 
 // --- Konten ----------------------------------------------------------------------------
 export function account(name) {
-  return safe("Konto lesen", () => JSON.parse(world.getDynamicProperty(P_ACC + key(name)) ?? "null")) ?? undefined;
+  return JSON.parse(world.getDynamicProperty(P_ACC + key(name)) ?? "null") ?? undefined;
 }
 function save(acc) {
-  safe("Konto schreiben", () => world.setDynamicProperty(P_ACC + key(acc.n), JSON.stringify(acc)));
+  world.setDynamicProperty(P_ACC + key(acc.n), JSON.stringify(acc));
   const p = world.getAllPlayers().find((x) => key(x.name) === key(acc.n));
   if (p) showScores(p, acc);
 }
@@ -49,7 +49,8 @@ function showScores(p, acc) {
 /** Betrag gutschreiben (negativ = abziehen). Gibt false zurück, wenn das Konto fehlt oder nicht reicht. */
 export function change(name, mine = 0, amethyst = 0) {
   const acc = account(name);
-  if (!acc || acc.m + mine < 0 || acc.a + amethyst < 0) return false;
+  if (!acc || !Number.isSafeInteger(mine) || !Number.isSafeInteger(amethyst) ||
+      acc.m + mine < 0 || acc.a + amethyst < 0 || acc.m + mine > E.max || acc.a + amethyst > E.max) return false;
   acc.m = clamp(acc.m + mine);
   acc.a = clamp(acc.a + amethyst);
   save(acc);
@@ -138,13 +139,24 @@ export function registerEconomyCommands(registry) {
         if (!own || (ame ? own.a : own.m) < n) return fail(`Du hast nicht genug ${what}.`);
         system.run(() =>
           safe(`/${cmd}`, () => {
+            const recipient = account(target.n);
+            if (!recipient || (ame ? recipient.a : recipient.m) + n > E.max)
+              return p.sendMessage("§cDas Zielkonto hat nicht genug Platz für diesen Betrag.");
             if (!change(p.name, ame ? 0 : -n, ame ? -n : 0)) return p.sendMessage(`§cDu hast nicht genug ${what}.`);
-            change(target.n, ame ? 0 : n, ame ? n : 0);
+            try {
+              if (!change(target.n, ame ? 0 : n, ame ? n : 0)) throw new Error("Zielkonto nicht verfügbar");
+            } catch (e) {
+              try { if (!change(p.name, ame ? 0 : n, ame ? n : 0)) throw new Error("Rückbuchung abgelehnt"); }
+              catch (rollback) { console.warn(`[${NS}] Überweisung ${p.name} → ${target.n}, ${n} ${what}: Rückbuchung fehlgeschlagen: ${rollback}`); }
+              console.warn(`[${NS}] Überweisung fehlgeschlagen: ${e}`);
+              return p.sendMessage("§cÜberweisung fehlgeschlagen. Bitte die Serverkonsole prüfen.");
+            }
+            p.sendMessage(`§a${fmt(n)} ${what} an ${clean(target.n)} geschickt.`);
             const t = world.getAllPlayers().find((x) => key(x.name) === key(target.n));
             if (t) t.sendMessage(`§a${p.name} hat dir ${fmt(n)} ${what} geschickt.`);
           })
         );
-        return ok(`${fmt(n)} ${what} an ${clean(target.n)} geschickt.`);
+        return ok("Überweisung wird bearbeitet.");
       }
     );
   }

@@ -124,6 +124,7 @@ const RULES = [
 
 /** Preis in Mine oder undefined (nicht im Markt) */
 export function priceOf(id) {
+  if (!id.startsWith("minecraft:") && !id.startsWith("smpw:")) return undefined;
   if (EXCLUDE.some((re) => re.test(id))) return undefined;
   if (id in FIXED) return FIXED[id] > 0 ? FIXED[id] : undefined;
   for (const [re, fn] of RULES) {

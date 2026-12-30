@@ -124,3 +124,5 @@ reg["cmd:smpw:diamant"]({ sourceEntity: A }); await settle();
 check("/diamant zweimal im Monat: nein", dim.dropped.length === 5 && /Monat/.test(msgs.at(-1)));
 
 console.log(`Fehler: ${fails} | Warnungen: ${warns.length}`, warns.slice(0, 5));
+
+if (fails) process.exitCode = 1;

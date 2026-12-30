@@ -1,7 +1,7 @@
 // SMP Waffen – Markt /markt (Wunsch EinfachBlitz 13.12.2026): alle Gegenstände des Servers, Kaufen und Verkaufen
 // zum vollen Preis (Mine), Suche (Deutsch oder Englisch), Möbel und Autos als eigene Listen, Verkaufen aus der Hand.
 
-import { CommandPermissionLevel, CustomCommandStatus, EquipmentSlot, ItemTypes, system } from "@minecraft/server";
+import { CommandPermissionLevel, CustomCommandStatus, EquipmentSlot, ItemStack, ItemTypes, system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { MARKET, NS } from "./config.js";
 import { debug, safe } from "./util.js";
@@ -71,7 +71,7 @@ function take(p, id, amount) {
 
 export function buy(p, id, amount) {
   const price = priceOf(id);
-  if (!price || amount < 1) return false;
+  if (!price || !Number.isInteger(amount) || amount < 1 || amount > Math.min(MARKET.maxAmount, new ItemStack(id, 1).maxAmount * 36)) return false;
   if (!change(p.name, -price * amount, 0)) {
     p.sendMessage(`§cDafür brauchst du ${fmt(price * amount)} Mine.`);
     return false;
@@ -83,6 +83,11 @@ export function buy(p, id, amount) {
 export function sell(p, id, amount) {
   const price = priceOf(id);
   if (!price || amount < 1) return false;
+  // Einige selbst herstellbare Gegenstände sind günstiger als ihr Marktwert.
+  if (/^smpw:(god_mace|dragon_|ghost_|(?:arrow|fire|flight|ice|invisibility|poison|water|wind)_mace)/.test(id)) {
+    p.sendMessage("§cDiesen Gegenstand kauft der Markt derzeit nicht an.");
+    return false;
+  }
   const n = take(p, id, Math.min(amount, count(p, id)));
   if (!n) {
     p.sendMessage("§cDavon hast du nichts im Inventar.");
@@ -105,20 +110,27 @@ function itemMenu(p, id) {
     const [mode, raw] = r.formValues ?? [];
     const n = Math.floor(Number(String(raw).trim()));
     if (!Number.isFinite(n) || n < 1) return p.sendMessage("§cBitte eine Anzahl ab 1 eingeben.");
-    if (n > MARKET.maxAmount) return p.sendMessage(`§cHöchstens ${MARKET.maxAmount} auf einmal.`);
+    const limit = Math.min(MARKET.maxAmount, new ItemStack(id, 1).maxAmount * 36);
+    if (n > limit) return p.sendMessage(`§cHöchstens ${limit} auf einmal.`);
     if (mode === 0) buy(p, id, n);
     else sell(p, id, n);
   }, "Markt-Gegenstand");
 }
 
-function listMenu(p, title, items) {
-  if (!items.length) return p.sendMessage("§7Nichts gefunden. Tipp: deutsche oder englische Namen, z. B. „diamant“, „eisenhelm“, „oak“.");
-  const shown = items.slice(0, MARKET.maxResults);
-  const form = new ActionFormData()
-    .title(title)
-    .body(items.length > shown.length ? `${items.length} Treffer, die ersten ${shown.length}. Genauer suchen für mehr.` : `${items.length} Treffer`);
+function listMenu(p, title, items, page = 0) {
+  if (!items.length) return p.sendMessage("§7Nichts gefunden. Tipp: deutsche oder englische Namen, z. B. „diamant“, „eisenhelm“, „sofa“.");
+  const pages = Math.ceil(items.length / MARKET.maxResults);
+  const shown = items.slice(page * MARKET.maxResults, (page + 1) * MARKET.maxResults);
+  const form = new ActionFormData().title(title).body(`${items.length} Treffer · Seite ${page + 1} von ${pages}`);
   for (const it of shown) form.button({ rawtext: [itemName(it.id), { text: `\n§8${fmt(it.price)} Mine` }] });
-  show(p, form, (r) => r.selection !== undefined && itemMenu(p, shown[r.selection].id), "Markt-Liste");
+  if (page > 0) form.button("Zurück");
+  if (page + 1 < pages) form.button("Weiter");
+  show(p, form, (r) => {
+    if (r.selection === undefined) return;
+    if (r.selection < shown.length) return itemMenu(p, shown[r.selection].id);
+    if (page > 0 && r.selection === shown.length) return listMenu(p, title, items, page - 1);
+    if (page + 1 < pages) return listMenu(p, title, items, page + 1);
+  }, "Markt-Liste");
 }
 
 export function openMarket(p) {

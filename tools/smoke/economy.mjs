@@ -75,4 +75,26 @@ await import("./scripts/extras.js");
 M.__advance(15 * 20 * 4 + 5);
 check("Seitenleiste reihum", M.__sidebar.slice(0, 5).join(" ") === "smpw_kills smpw_deaths smpw_mine smpw_amethyst smpw_kills", M.__sidebar.slice(0, 5).join(" "));
 
+const max = 2_000_000_000;
+const beforeLimit = E.account("Anna").m;
+check("Überlauf wird abgelehnt", !E.change("Anna", max, 0) && E.account("Anna").m === beforeLimit);
+const boBefore = acc("Bo");
+M.world.setDynamicProperty("smpw:eco:bo", JSON.stringify({ ...boBefore, m: max - 10 }));
+reg["cmd:smpw:pay"]({ sourceEntity: A }, 100, "Bo"); run();
+check("Überweisung über das Limit bleibt auf beiden Konten unverändert", acc("Anna").m === beforeLimit && acc("Bo").m === max - 10);
+M.world.setDynamicProperty("smpw:eco:bo", JSON.stringify(boBefore));
+const savedWrite = M.world.setDynamicProperty;
+M.world.setDynamicProperty = (key, value) => { if (key === "smpw:eco:bo") throw new Error("Zielkonto nicht beschreibbar"); savedWrite(key, value); };
+reg["cmd:smpw:pay"]({ sourceEntity: A }, 100, "Bo"); run();
+M.world.setDynamicProperty = savedWrite;
+check("Fehler beim Zielkonto bucht zurück", acc("Anna").m === beforeLimit && acc("Bo").m === boBefore.m);
+
+M.world.setDynamicProperty = () => { throw new Error("Schreibfehler"); };
+let writeFailed = false;
+try { E.change("Anna", 1, 0); } catch { writeFailed = true; }
+M.world.setDynamicProperty = savedWrite;
+check("Schreibfehler wird nicht als Erfolg gemeldet", writeFailed && E.account("Anna").m === beforeLimit);
+
 console.log(`Fehler: ${fails} | Warnungen: ${warns.length}`, warns.slice(0, 5));
+
+if (fails) process.exitCode = 1;

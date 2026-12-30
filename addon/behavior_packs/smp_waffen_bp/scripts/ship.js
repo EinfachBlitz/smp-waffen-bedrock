@@ -74,6 +74,7 @@ function saveMeta(s, n = s.parts, extra = {}) {
   const { o, d, x, y, z, e, f, sh, la, h, br } = s; // h = Startort [x, z] in der Oberwelt, br = zerstörte Blöcke
   const en = Math.round((s.en ?? 0) * 10) / 10;
   world.setDynamicProperty(P_META + s.id, JSON.stringify({ o, d, x, y, z, e, f, sh, la, h, br, en, dev: [...s.dev], ...extra, n, parts: n }));
+  s.savedEn = en;
 }
 function save(s) {
   const text = JSON.stringify([...s.blocks]);
@@ -120,6 +121,7 @@ function placeCore(p, block) {
     if (block.dimension.getBlock(pos)?.typeId !== SHIP.plate) continue;
     if (shipAt(dimId, pos)) return refund(p, block, SHIP.core, "§cDiese Platten gehören schon zu einem Raumschiff.");
     blocks.set(k, 0);
+    if (blocks.size > SHIP.maxBlocks) return refund(p, block, SHIP.core, `§cDas Schiff darf höchstens ${SHIP.maxBlocks} Blöcke haben.`);
     for (const s of SIDES) todo.push([r[0] + s[0], r[1] + s[1], r[2] + s[2]]);
   }
   const s = { id: `${Date.now().toString(36)}${Math.floor(Math.random() * 1296).toString(36)}`, o: kName(p), d: dimId, ...l, e: false, f: false, blocks, dev: new Map(), en: 0 };
@@ -247,9 +249,8 @@ system.runInterval(() => safe("Energie", () => {
     safe("Energie", () => {
       const dim = world.getDimension(s.d);
       if (!dim.getBlock({ x: s.x, y: s.y, z: s.z })) return; // nicht geladen
-      const before = s.en;
       step(s, dim);
-      if (s.en !== before && seconds % 10 === 0) saveMeta(s);
+      if (seconds % 10 === 0 && Math.round((s.en ?? 0) * 10) / 10 !== s.savedEn) saveMeta(s);
     });
   }
 }), 20);
@@ -310,6 +311,7 @@ function takeOff(p, s, seatLoc) {
   const dim = p.dimension;
   const problem = scan(s, dim);
   if (problem) return bar(p, problem);
+  if (s.blocks.size > SHIP.maxBlocks) return bar(p, `§cDas Schiff darf höchstens ${SHIP.maxBlocks} Blöcke haben.`);
   const seat = [seatLoc.x - s.x, seatLoc.y - s.y, seatLoc.z - s.z];
   const q = quarter(p.getRotation().y);
   const pos = { x: seatLoc.x + 0.5, y: seatLoc.y, z: seatLoc.z + 0.5 };

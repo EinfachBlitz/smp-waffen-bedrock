@@ -69,7 +69,7 @@ const settle = async (n = 3) => { for (let i = 0; i < n; i++) { M.__advance(1); 
 for (const p of [A, B, O]) fire("playerSpawn", { player: p, initialSpawn: true });
 
 // --- Codes ---
-reg["cmd:smpw:code"]({ sourceEntity: A }, "FIRE"); await settle();
+reg["cmd:smpw:code"]({ sourceEntity: A }, "DEMOFEUER"); await settle();
 check("/code demofeuer: 50.000 Mine, Plattenspieler, Plushie", E.account("Anna").m === 51000 && has(A, "minecraft:jukebox") === 3 && has(A, "smpw:plushie_minifire") === 1
   && has(A, "minecraft:iron_hoe") === 1, `${E.account("Anna").m}`);
 reg["cmd:smpw:code"]({ sourceEntity: A }, "demofeuer"); await settle();
@@ -123,6 +123,12 @@ R.buyRank(O, "mineblox");
 check("MineBlox kaufen gibt die Krone", R.hasRank(O, "mineblox") && has(O, "smpw:crown") === 1);
 
 // --- Markt ---
+check("Fremde Add-on-Gegenstände nicht im Markt", !PR.priceOf("other:diamond_sword"));
+const moneyBeforeBlockedSale = E.account("Anna").m;
+A.slots[34] = new M.ItemStack("smpw:god_mace", 1);
+check("Gottstreitkolben nicht verkäuflich", !MK.sell(A, "smpw:god_mace", 1) && E.account("Anna").m === moneyBeforeBlockedSale && A.slots[34]?.typeId === "smpw:god_mace");
+A.slots[34] = undefined;
+
 check("Preise: Diamant 100, Befehlsblock/Spawn-Ei nicht im Markt", PR.priceOf("minecraft:diamond") === 100 && !PR.priceOf("minecraft:command_block") && !PR.priceOf("minecraft:pig_spawn_egg"));
 check("Preise: Eisenhelm aus Material, Möbel/Auto, Plushie nicht", PR.priceOf("minecraft:iron_helmet") === 76 && PR.priceOf("smpw:f_stuhl_holz") === 80
   && PR.priceOf("smpw:car_kart") === 2500 && !PR.priceOf("smpw:plushie_ukri"), `${PR.priceOf("minecraft:iron_helmet")}`);
@@ -197,3 +203,5 @@ check("Axolotl-Hose: Regeneration nach Schaden", B.effects.regeneration?.amplifi
 check("keine Warnungen", warns.length === 0, warns.join(" | "));
 console.log(fails ? `${fails} FEHLER` : "alles ok");
 console.log(`Warnungen: ${warns.length}`);
+
+if (fails) process.exitCode = 1;

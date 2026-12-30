@@ -17,7 +17,7 @@ Ein Add-on für **Minecraft Bedrock** (Behavior Pack + Resource Pack) für Survi
 | [Möbel, Autos, Plushies](FUNKTIONEN.md#möbel-autos-und-plushies) | 50 Möbel, 67 Autos, 7 Plushies |
 | [Waffen](FUNKTIONEN.md#streitkolben) | Smaragd-Ausrüstung, acht Element-Streitkolben, Gottstreitkolben, Geist-Blöcke, Heil-Stab, Enterhaken |
 
-- Nur stabile Script-API (`@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.3.0). Getestet auf Bedrock Dedicated Server 1.26.71.
+- Nur stabile Script-API (`@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0). Getestet auf Bedrock Dedicated Server 1.26.71.
 - Texturen selbst gezeichnet (`tools/textures.py`); Geist-Blöcke verweisen nur auf die Vanilla-Texturen.
 
 ## Installation
@@ -64,6 +64,10 @@ bash tools/export.sh            # alles oben + dist/smp_waffen-<v>.mcaddon und d
 ```
 
 Die von `gen.mjs` erzeugten Ordner (`items/`, `recipes/`, `blocks/`, `attachables/`, Sprachdateien) nicht von Hand ändern.
+
+## Markt
+
+Gegenstände anderer Add-ons werden nicht automatisch angeboten. Eigene Drachen- und Geist-Gegenstände sowie Element- und Gottstreitkolben können vorerst nicht verkauft werden, da ihre Verkaufspreise die Materialkosten überschreiten.
 
 ## Bekannte Grenzen
 

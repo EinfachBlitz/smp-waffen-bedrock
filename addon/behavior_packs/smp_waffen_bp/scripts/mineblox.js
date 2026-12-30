@@ -290,13 +290,14 @@ export const ticksSinceTeleport = (player) => system.currentTick - (lastTp.get(p
 export async function sendToMineblox(player, loc, after) {
   if (!player?.isValid || busy.has(player.id)) return;
   busy.add(player.id);
+  let id;
   try {
     const dim = mbDimension();
     if (!dim) return;
-    const id = await preload(dim, loc, M.teleportPreloadBlocks);
+    id = await preload(dim, loc, M.teleportPreloadBlocks);
     await generateAround(dim, loc, M.teleportPreloadBlocks);
     if (Math.abs(loc.x - M.spawn.x) < 40 && Math.abs(loc.z - M.spawn.z) < 40) ensureSpawn(dim);
-    if (!player.isValid) return release(id);
+    if (!player.isValid) return;
     const okTp = safe("Teleport Mineblox", () => {
       player.teleport({ x: loc.x, y: loc.y, z: loc.z }, { dimension: dim, rotation: { x: 0, y: loc.yaw ?? 0 }, keepVelocity: false });
       return true;
@@ -307,10 +308,10 @@ export async function sendToMineblox(player, loc, after) {
       grantNoFall(player, 5);
       if (after) system.runTimeout(() => safe("Nach Teleport", after), 10);
     }
-    release(id);
   } catch (e) {
     console.warn(`[${NS}] Teleport: ${e?.message ?? e}`);
   } finally {
+    release(id);
     busy.delete(player.id);
   }
 }
@@ -349,10 +350,10 @@ system.runInterval(() => {
 export async function returnToOverworld(player) {
   if (!player?.isValid || busy.has(player.id)) return;
   busy.add(player.id);
+  let id;
   try {
     const ow = world.getDimension("overworld");
     let pos = M.returnToLastPosition ? safe("Letzte Position lesen", () => JSON.parse(player.getDynamicProperty(P_LAST) ?? "null")) : undefined;
-    let id;
     debug(`SMPWELT: Ziel ${pos ? `letzte Position ${JSON.stringify(pos)}` : "Weltspawn (keine letzte Position)"}`);
     if (pos) id = await preload(ow, pos, 8); // 0.8.3 teleportierte ohne geladene Chunks
     else {
@@ -361,7 +362,7 @@ export async function returnToOverworld(player) {
       const top = safe("Weltspawn Höhe", () => ow.getTopmostBlock({ x: s.x, z: s.z }));
       pos = { x: s.x + 0.5, y: top ? top.location.y + 1 : s.y < 30000 ? s.y : 100, z: s.z + 0.5 };
     }
-    if (!player.isValid) return release(id);
+    if (!player.isValid) return;
     const tp = () =>
       safe("Teleport Oberwelt", () => {
         player.teleport(pos, { dimension: ow, keepVelocity: false });
@@ -386,10 +387,10 @@ export async function returnToOverworld(player) {
         grantNoFall(player, 5);
       }
     } else player.sendMessage("§cTeleport ging nicht (sitzt du auf einem Tier oder Boot? Erst absteigen).");
-    release(id);
   } catch (e) {
     console.warn(`[${NS}] Rückkehr Oberwelt: ${e?.message ?? e}`);
   } finally {
+    release(id);
     busy.delete(player.id);
   }
 }

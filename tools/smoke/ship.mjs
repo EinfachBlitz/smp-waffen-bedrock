@@ -324,3 +324,5 @@ M.__advance(600); const nd = dots.length; M.__advance(60); check("Hologramm ende
 UI.__answers.push({ selection: 1 }); tapIn(A, cw, cam.x, cam.y + up + 1, cam.z); await wait(1);
 const oldBr = S1.br.length; __ship.reset(); S1 = [...__ship.all().values()].find((x) => x.o === "anna"); check("Zerstörte Blöcke gespeichert", S1.br?.length === oldBr);
 console.log(`Fehler: ${fails} | Warnungen: ${warns.length}`, warns);
+
+if (fails) process.exitCode = 1;
