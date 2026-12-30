@@ -148,7 +148,8 @@ Es gibt zwei Währungen: **Mine** (du startest mit 1000) und **Amethysten** für
 
 - **`/day mine`**: einmal am Tag 100 Mine. Jedes 5. Mal 200 Mine, jedes 10. Mal 300 Mine und 10 Amethysten.
 - **`/pay`** und **`/apay`**: Mine oder Amethysten an andere schicken.
-- **`/markt`**: fast alle Gegenstände kaufen und verkaufen, mit Suche. Verkauft wird zum vollen Preis.
+- **`/markt`**: fast alle Gegenstände kaufen und verkaufen, mit Suche. Verkauft wird zum vollen Preis. Streitkolben, Drachen-Ausrüstung,
+  Geist-Blöcke, Heil-Stab und Enterhaken kannst du nur kaufen.
 
 ## Ränge
 

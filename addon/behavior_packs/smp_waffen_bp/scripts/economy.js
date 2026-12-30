@@ -52,10 +52,11 @@ function showScores(p, acc) {
   safe("Punkte Amethysten", () => scoreObjective("amethyst")?.setScore(p, clamp(acc.a)));
 }
 
-/** Betrag gutschreiben (negativ = abziehen). Gibt false zurück, wenn das Konto fehlt, nicht reicht oder nicht gespeichert werden kann. */
+/** Betrag gutschreiben (negativ = abziehen). Gibt false zurück, wenn das Konto fehlt, nicht reicht, voll ist oder nicht gespeichert werden kann. */
 export function change(name, mine = 0, amethyst = 0) {
   const acc = account(name);
-  if (!acc || acc.m + mine < 0 || acc.a + amethyst < 0) return false;
+  if (!acc || !Number.isSafeInteger(mine) || !Number.isSafeInteger(amethyst) ||
+      acc.m + mine < 0 || acc.a + amethyst < 0 || acc.m + mine > E.max || acc.a + amethyst > E.max) return false;
   acc.m = clamp(acc.m + mine);
   acc.a = clamp(acc.a + amethyst);
   return save(acc);
@@ -67,6 +68,7 @@ world.afterEvents.playerSpawn.subscribe((ev) =>
     if (!ev.initialSpawn) return;
     const p = ev.player;
     let acc = account(p.name);
+    if (!acc && world.getDynamicProperty(P_ACC + key(p.name))) return console.warn(`[${NS}] Konto nicht lesbar, wird nicht überschrieben`);
     if (!acc) {
       acc = { n: p.name, m: E.startMine, a: 0, d: 0, l: "" };
       debug(`Konto angelegt (${E.startMine} Mine)`);
@@ -94,7 +96,7 @@ function claimDay(p) {
   const r = dayReward(acc.d);
   acc.m = clamp(acc.m + r.mine);
   acc.a = clamp(acc.a + (r.amethyst ?? 0));
-  save(acc);
+  if (!save(acc)) return p.sendMessage("§cDas hat nicht geklappt, versuch es gleich noch einmal.");
   p.sendMessage(`§aTag ${acc.d}: +${fmt(r.mine)} Mine${r.amethyst ? ` und +${r.amethyst} Amethysten` : ""}!`);
 }
 
@@ -143,13 +145,21 @@ export function registerEconomyCommands(registry) {
         if (!own || (ame ? own.a : own.m) < n) return fail(`Du hast nicht genug ${what}.`);
         system.run(() =>
           safe(`/${cmd}`, () => {
+            const recipient = account(target.n);
+            if (!recipient || (ame ? recipient.a : recipient.m) + n > E.max)
+              return p.sendMessage("§cDas Zielkonto hat nicht genug Platz für diesen Betrag.");
             if (!change(p.name, ame ? 0 : -n, ame ? -n : 0)) return p.sendMessage(`§cDu hast nicht genug ${what}.`);
-            change(target.n, ame ? 0 : n, ame ? n : 0);
+            if (!change(target.n, ame ? 0 : n, ame ? n : 0)) {
+              if (change(p.name, ame ? 0 : n, ame ? n : 0)) return p.sendMessage("§cÜberweisung fehlgeschlagen, du hast alles zurück.");
+              console.warn(`[${NS}] Überweisung ${n} ${what}: Rückbuchung fehlgeschlagen`);
+              return p.sendMessage("§cÜberweisung fehlgeschlagen. Bitte sag dem Server-Besitzer Bescheid.");
+            }
+            p.sendMessage(`§a${fmt(n)} ${what} an ${clean(target.n)} geschickt.`);
             const t = world.getAllPlayers().find((x) => key(x.name) === key(target.n));
             if (t) t.sendMessage(`§a${p.name} hat dir ${fmt(n)} ${what} geschickt.`);
           })
         );
-        return ok(`${fmt(n)} ${what} an ${clean(target.n)} geschickt.`);
+        return ok("Überweisung wird bearbeitet.");
       }
     );
   }

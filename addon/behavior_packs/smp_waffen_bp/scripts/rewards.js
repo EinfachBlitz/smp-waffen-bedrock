@@ -26,7 +26,7 @@ export const usedCode = (p, name) => list(p, P_CODES).includes(name);
 /** Code einlösen (ohne Prüfung, ob schon benutzt) */
 function redeem(p, name, C) {
   if ((C.mine || C.amethyst) && !change(p.name, C.mine ?? 0, C.amethyst ?? 0))
-    return p.sendMessage("§cDein Konto ist gerade nicht erreichbar. Der Code ist nicht verbraucht, versuch es gleich noch einmal.");
+    return p.sendMessage("§cDein Konto ist voll oder gerade nicht erreichbar. Der Code ist nicht verbraucht.");
   for (const [id, n] of C.items ?? []) giveItem(p, id, n);
   if (C.plushie) givePlaced(p, C.plushie);
   mark(p, P_CODES, name);

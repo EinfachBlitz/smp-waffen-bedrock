@@ -197,3 +197,5 @@ fire("playerBreakBlock", { player: Op, dimension: ow, block: ow.getBlock({ x: 0,
 check("Rahmen abgebaut → Portal weg", ![...ow.map.values()].includes("smpw:mineblox_portal"));
 
 console.log("Fehler:", fails, "| Warnungen:", warns.length, warns);
+
+if (fails) process.exitCode = 1;

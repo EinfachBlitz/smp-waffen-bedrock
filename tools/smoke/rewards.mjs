@@ -139,6 +139,14 @@ R.buyRank(O, "mineblox");
 check("MineBlox kaufen gibt die Krone", R.hasRank(O, "mineblox") && has(O, "smpw:crown") === 1);
 
 // --- Markt ---
+check("Fremde Add-on-Gegenstände nicht im Markt", !PR.priceOf("other:diamond_sword"));
+const moneyBeforeBlockedSale = E.account("Anna").m;
+A.slots[34] = new M.ItemStack("smpw:god_mace", 1);
+check("Gottstreitkolben nicht verkäuflich", !MK.sell(A, "smpw:god_mace", 1) && E.account("Anna").m === moneyBeforeBlockedSale && A.slots[34]?.typeId === "smpw:god_mace");
+A.slots[34] = undefined;
+check("Nicht verkäuflich: alles, was sich mit Gewinn herstellen lässt; Drachenschuppe und -erz schon", ["fire_mace", "dragon_sword", "dragon_boots", "ghost_stone", "healing_staff", "grappling_hook"].every((x) => !MK.sell(A, `smpw:${x}`, 1) && /kauft der Markt nicht an/.test(msgs.at(-1)))
+  && !MK.sell(A, "smpw:dragon_scale", 1) && /nichts im Inventar/.test(msgs.at(-1)));
+
 check("Preise: Diamant 100, Befehlsblock/Spawn-Ei nicht im Markt", PR.priceOf("minecraft:diamond") === 100 && !PR.priceOf("minecraft:command_block") && !PR.priceOf("minecraft:pig_spawn_egg"));
 check("Preise: Eisenhelm aus Material, Möbel/Auto, Plushie nicht", PR.priceOf("minecraft:iron_helmet") === 76 && PR.priceOf("smpw:f_stuhl_holz") === 80
   && PR.priceOf("smpw:car_kart") === 2500 && !PR.priceOf("smpw:plushie_ukri"), `${PR.priceOf("minecraft:iron_helmet")}`);
@@ -228,3 +236,5 @@ check("Axolotl-Hose: Regeneration nach Schaden", B.effects.regeneration?.amplifi
 check("keine Warnungen", warns.length === 0, warns.join(" | "));
 console.log(fails ? `${fails} FEHLER` : "alles ok");
 console.log(`Warnungen: ${warns.length}`);
+
+if (fails) process.exitCode = 1;

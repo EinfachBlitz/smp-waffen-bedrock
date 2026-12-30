@@ -354,6 +354,8 @@ export const CODES = {};
 export const MARKET = {
   maxResults: 60, // Treffer je Suche
   maxAmount: 2304, // höchstens so viel auf einmal (36 Stacks)
+  // Nur kaufen, nicht verkaufen: Herstellen kostet weniger, als der Verkauf bringt (sonst endlos Mine)
+  noSell: /^smpw:(\w+_mace|dragon_(sword|pickaxe|axe|shovel|hoe|helmet|chestplate|leggings|boots)|ghost_\w+|healing_staff|grappling_hook)$/,
 };
 
 export const TITLES = {
